@@ -67,6 +67,6 @@ export_paths:
   - vite.config.js
 dependencies:
   jacksleight/statamic-bard-mutator: ^3.0.6
-  laravel/horizon: ^5.51
+  laravel/horizon: ^5.52
   nunomaduro/essentials: ^1.2
   statamic/seo-pro: ^7.16.0
