@@ -1,0 +1,14 @@
+---
+id: ''
+value: ''
+---
+
+<ui-checkbox
+    {{ view:id | attribute:id }}
+    value="{{ view:value }}"
+    class="border-input data-checked:border-primary data-checked:bg-primary text-primary-foreground focus-visible:border-ring focus-visible:ring-ring/50 in-data-invalid:border-danger flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border shadow-xs transition-shadow outline-none focus-visible:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50"
+>
+    <ui-checkbox-indicator>
+        <s:svg src="heroicons/outline/check" class="size-3.5" />
+    </ui-checkbox-indicator>
+</ui-checkbox>

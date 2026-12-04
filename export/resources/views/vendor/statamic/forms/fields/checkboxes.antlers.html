@@ -1,0 +1,17 @@
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-3">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.checkbox-group
+            :id="id"
+            :name="name"
+            :options="options"
+            :default_value="value | join(',')"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>

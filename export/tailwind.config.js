@@ -19,10 +19,6 @@ export default {
                         maxWidth: 'none',
                         fontSize: 'var(--text-lg)',
                         lineHeight: 'var(--text-lg--line-height)',
-                        p: {
-                            marginTop: '0',
-                            marginBottom: '0',
-                        },
                         a: {
                             textDecorationThickness: 'max(1px, 0.0625rem)',
                             textUnderlineOffset: '0.1578em',
@@ -32,8 +28,8 @@ export default {
                             },
                         },
                         'h1, h2, h3, h4, h5, h6': {
-                            marginTop: '1em',
-                            marginBottom: '0',
+                            marginTop: '1.5em',
+                            marginBottom: '0.75em',
                         },
                         'ul, ol': {
                             marginTop: '0',

@@ -1,0 +1,77 @@
+---
+id: ''
+name: ''
+min: ''
+max: ''
+step: ''
+default_value: ''
+placeholder: ''
+readonly: false
+format: ''
+class: ''
+group_class: 'border-input flex h-8 w-full min-w-0 items-center gap-0.5 rounded-lg border px-0.5 transition-colors has-[input:disabled]:bg-input/50 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-aria-invalid:border-danger has-aria-invalid:ring-3 has-aria-invalid:ring-danger/20'
+button_variant: 'ghost'
+button_size: 'icon-sm'
+button_class: 'shrink-0'
+control_class: 'contents'
+input_class: 'h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 text-center tabular-nums ring-0'
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/number-input.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{# .self skips the inner text input's bubbling events, which carry the typed string, not the number. #}}
+<ui-number-input
+    {{ if view:format }}
+        x-init="$el.format = {{ view:format | macro('to_js') }}"
+    {{ /if }}
+    {{ view:name | attribute:name }}
+    {{ view:min | attribute:min }}
+    {{ view:max | attribute:max }}
+    {{ view:step | attribute:step }}
+    {{ view:default_value | attribute:default-value }}
+    {{ view:readonly ?= 'read-only' }}
+    {{ view:x_model | attribute:x-model.self }}
+    {{ view:x_change | attribute:@valuecommit }}
+    class="{{ ['block', view:class] | classes | collapse_whitespace }}"
+>
+    <ui-number-input-group {{ view:group_class | attribute:class }}>
+        <ui-number-input-decrement class="contents">
+            <s:partial:components.ui.button
+                as="button"
+                :variant="view:button_variant"
+                :size="view:button_size"
+                :class="view:button_class"
+                aria_label="Decrease"
+            >
+                <s:svg src="heroicons/outline/minus" />
+            </s:partial:components.ui.button>
+        </ui-number-input-decrement>
+        <div {{ view:control_class | attribute:class }}>
+            <ui-number-input-control class="contents">
+                <input
+                    type="text"
+                    {{ view:id | attribute:id }}
+                    {{ view:placeholder | attribute:placeholder }}
+                    {{ view:input_class | attribute:class }}
+                />
+            </ui-number-input-control>
+            {{ slot }}
+        </div>
+        <ui-number-input-increment class="contents">
+            <s:partial:components.ui.button
+                as="button"
+                :variant="view:button_variant"
+                :size="view:button_size"
+                :class="view:button_class"
+                aria_label="Increase"
+            >
+                <s:svg src="heroicons/outline/plus" />
+            </s:partial:components.ui.button>
+        </ui-number-input-increment>
+    </ui-number-input-group>
+</ui-number-input>

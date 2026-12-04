@@ -3,13 +3,42 @@ image: ''
 w: ''
 h: ''
 name: ''
-class: ''
+initials: ''
+decorative: false
+class: 'bg-muted text-foreground size-10 text-sm font-medium'
 ---
 
+{{ is_decorative = view:decorative || !view:name }}
 <div
-    class="{{ ['bg-primary-foreground shrink-0 overflow-hidden rounded-full', view:class] | classes | collapse_whitespace }}"
+    class="{{ ['flex shrink-0 items-center justify-center overflow-hidden rounded-full', view:class] | classes | collapse_whitespace }}"
+    {{ is_decorative ?= 'aria-hidden="true"' }}
 >
-    <s:glide :src="view:image" :width="view:w" :height="view:h" dpr="2" fit="crop_focal">
-        <img src="{{ url }}" alt="{{ view:name }}’s avatar" loading="lazy" />
-    </s:glide>
+    {{ if view:image }}
+        <s:glide :src="view:image" :width="view:w" :height="view:h" dpr="2" fit="crop_focal">
+            <img
+                src="{{ url }}"
+                alt="{{ unless is_decorative }}{{ view:name | entities }}’s avatar{{ /unless }}"
+                class="size-full object-cover"
+                loading="lazy"
+            />
+        </s:glide>
+    {{ else }}
+        {{# Without `initials`, use the first letters of the first and last words of the name. #}}
+        {{ if view:initials }}
+            {{ avatar_initials = view:initials }}
+        {{ else }}
+            {{ name_parts = view:name | trim | explode(' ') }}
+            {{ avatar_initials = name_parts | first | substr(0, 1) | upper }}
+            {{ if (name_parts | count) > 1 }}
+                {{ avatar_initials = avatar_initials + (name_parts | last | substr(0, 1) | upper) }}
+            {{ /if }}
+        {{ /if }}
+        <span
+            {{ unless is_decorative }}
+                role="img" aria-label="{{ view:name | entities }}’s avatar"
+            {{ /unless }}
+        >
+            {{ avatar_initials | entities }}
+        </span>
+    {{ /if }}
 </div>

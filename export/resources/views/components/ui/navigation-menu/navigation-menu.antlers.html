@@ -1,0 +1,22 @@
+---
+aria_label: 'Main menu'
+class: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/navigation-menu.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-navigation-menu
+    aria-label="{{ view:aria_label }}"
+    class="{{ ['relative', view:class] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+    <ui-navigation-menu-viewport
+        hidden
+        side-offset="8"
+        collision-padding="16"
+        class="bg-popover text-popover-foreground ring-foreground/10 transition-navigation-menu-viewport h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg shadow ring-1 outline-hidden [--panel-height:var(--available-height)]"
+    ></ui-navigation-menu-viewport>
+</ui-navigation-menu>

@@ -1,2 +1,41 @@
 title: Contact
+fields:
+  pages:
+    -
+      id: main
+      show_previous_button: false
+      sections:
+        -
+          fields:
+            -
+              handle: name
+              field:
+                autocomplete: name
+                type: short_answer
+                display: Name
+                validate:
+                  - required
+                  - string
+                  - 'max:255'
+            -
+              handle: email
+              field:
+                autocomplete: email
+                type: email
+                display: Email
+                validate:
+                  - required
+                  - string
+                  - 'email:dns,rfc'
+                  - 'max:255'
+            -
+              handle: details
+              field:
+                character_limit: 1000
+                type: long_answer
+                display: Details
+                validate:
+                  - required
+                  - string
+                  - 'max:1000'
 honeypot: fax_number

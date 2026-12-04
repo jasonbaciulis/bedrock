@@ -1,0 +1,50 @@
+---
+url: ''
+title: ''
+description: ''
+icon: ''
+badge: ''
+current: false
+external: false
+class: ''
+---
+
+{{# A link inside a panel. For a top-level link, put a components.ui.button inside ui-navigation-menu-link instead. #}}
+<ui-navigation-menu-link {{ view:current ?= 'current' }}>
+    <a
+        href="{{ view:url }}"
+        {{ view:external ?= 'target="_blank"' }}
+        class="{{ [
+            'focus-visible:ring-ring/50 hover:bg-muted/50 focus-visible:bg-muted/50 data-current:bg-muted/50 flex gap-2 rounded-md p-2 text-sm outline-hidden transition-colors focus-visible:ring-3',
+            'items-center' => !view:description,
+            view:class,
+        ] | classes | collapse_whitespace }}"
+    >
+        {{ if view:icon }}
+            <ui-navigation-menu-link-icon {{ view:description ?= 'class="mt-px"' }}>
+                <s:svg :src="view:icon" class="text-muted-foreground size-4 shrink-0" />
+            </ui-navigation-menu-link-icon>
+        {{ /if }}
+        <span class="flex flex-col gap-1">
+            <span {{ view:description ?= 'class="leading-none font-medium"' }}>
+                {{ view:title }}
+                {{ if view:badge }}
+                    <s:partial:components.ui.badge
+                        variant="outline"
+                        class="relative -top-px ml-1.5"
+                    >
+                        {{ view:badge }}
+                    </s:partial:components.ui.badge>
+                {{ /if }}
+                {{ if view:external }}
+                    <s:partial:components.ui.new-tab-hint />
+                {{ /if }}
+            </span>
+            {{ if view:description }}
+                <span class="text-muted-foreground line-clamp-2 leading-snug">
+                    {{ view:description }}
+                </span>
+            {{ /if }}
+        </span>
+    </a>
+</ui-navigation-menu-link>

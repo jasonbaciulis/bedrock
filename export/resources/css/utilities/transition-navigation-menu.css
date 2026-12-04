@@ -1,0 +1,30 @@
+@utility transition-navigation-menu-viewport {
+    @apply ease-out-quint transition-[opacity,scale,width,height,left,top] duration-350 motion-reduce:transition-none;
+
+    &:is([data-starting-style], [data-ending-style]) {
+        @apply scale-90 opacity-0;
+    }
+
+    &[data-ending-style] {
+        @apply duration-150 ease-in-out;
+    }
+}
+
+@utility transition-navigation-menu-content {
+    @apply ease-out-quint transition-[opacity,translate] duration-350 motion-reduce:transition-none;
+
+    &:is([data-starting-style], [data-ending-style]) {
+        @apply opacity-0;
+    }
+
+    &:is([data-starting-style][data-motion='from-end'], [data-ending-style][data-motion='to-end']) {
+        @apply translate-x-1/2 rtl:-translate-x-1/2;
+    }
+
+    &:is(
+        [data-starting-style][data-motion='from-start'],
+        [data-ending-style][data-motion='to-start']
+    ) {
+        @apply -translate-x-1/2 rtl:translate-x-1/2;
+    }
+}

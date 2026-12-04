@@ -13,7 +13,7 @@ document.addEventListener('alpine:init', () => {
             this.form = this.$form(
                 'post',
                 this.$refs.form.action,
-                JSON.parse(this.$refs.form.getAttribute('x-data'))
+                JSON.parse(this.$refs.form.getAttribute('x-data')).form
             )
 
             this.$refs.form.addEventListener('submit', event => {
@@ -44,12 +44,14 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        focusField(event) {
-            const fieldId = event.currentTarget.hash.slice(1)
+        focusField(fieldId) {
             const field = document.getElementById(fieldId)
 
-            // A radio or checkbox group links to its fieldset, which cannot take focus.
-            scrollToAndFocus(field.querySelector('input') ?? field, 'center')
+            // A radio or checkbox group cannot take focus, so its first option does.
+            scrollToAndFocus(
+                field.querySelector('[role="radio"], [role="checkbox"]') ?? field,
+                'center'
+            )
         },
     }))
 })

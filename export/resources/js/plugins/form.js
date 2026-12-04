@@ -5,14 +5,20 @@
  * Provides the same API surface (reactive fields, submit, error handling)
  * without live server-side validation.
  */
+
+/**
+ * Laravel reports an array item under its index, such as `attachments.0`,
+ * but the field shows the errors of the whole array.
+ */
+function toFieldName(errorKey) {
+    return errorKey.replace(/\.\d+$/, '')
+}
+
 function createForm(Alpine, method, url, inputs) {
-    const sanitizedInputs = structuredClone(inputs)
-    for (const key of Object.keys(sanitizedInputs)) {
-        if (sanitizedInputs[key] === null) sanitizedInputs[key] = ''
-    }
+    const initialInputs = structuredClone(inputs)
 
     return Alpine.reactive({
-        ...sanitizedInputs,
+        ...initialInputs,
 
         processing: false,
         errors: {},
@@ -22,8 +28,8 @@ function createForm(Alpine, method, url, inputs) {
         },
 
         invalid(fieldName) {
-            // Object.keys() is reactive to the delete in validate(). The reactive proxy does not track Object.hasOwn().
-            return Object.keys(this.errors).includes(fieldName)
+            // The reactive proxy tracks Reflect.has() for each key, but it does not track Object.hasOwn().
+            return Reflect.has(this.errors, fieldName)
         },
 
         validate(fieldName) {
@@ -31,7 +37,7 @@ function createForm(Alpine, method, url, inputs) {
         },
 
         reset() {
-            Object.assign(this, structuredClone(sanitizedInputs))
+            Object.assign(this, structuredClone(initialInputs))
             this.errors = {}
         },
 
@@ -50,8 +56,10 @@ function createForm(Alpine, method, url, inputs) {
 
                 if (response.status === 422 && json.errors) {
                     const flatErrors = {}
-                    for (const [field, messages] of Object.entries(json.errors)) {
-                        flatErrors[field] = Array.isArray(messages) ? messages[0] : messages
+                    for (const [errorKey, messages] of Object.entries(json.errors)) {
+                        flatErrors[toFieldName(errorKey)] ??= Array.isArray(messages)
+                            ? messages[0]
+                            : messages
                     }
                     this.errors = flatErrors
                     throw { response, errors: flatErrors }

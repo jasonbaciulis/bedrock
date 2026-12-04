@@ -15,11 +15,12 @@
   - `php please delete:bedrock-block <group> <fieldset_handle> --force`
   - `php please rename:bedrock-block <group> <current_handle> "<New Display Name>" --force`
   - `<group>` must be an existing group handle from `blocks.yaml` / `article.yaml`
+- The block stubs are in `stubs/bedrock-commands/`. To change the markup or fields of all new blocks, change the stubs, not the vendor package.
 
 ## Blueprints
 
-- Import `image` and `text` fields from common fields, instead of creating from sratch. E.g. `field: common.text_plain`
-- Import `buttons` fieldset when design requires buttons, instead of creating from sratch.
+- Import `image` and `text` fields from common fields, instead of creating from scratch. E.g. `field: common.text_plain`
+- Import `buttons` fieldset when design requires buttons, instead of creating from scratch.
 - Use `group` field when it makes sense. E.g. instead of creating fields like: `input_placeholder`, `input_label`, `input_prefix`, create `group` field named `input` and place `placeholder`, `label`, `prefix` fields inside.
 
 ## File Naming Conventions
@@ -35,6 +36,26 @@
 - UI components (highly reusable, for any project) go in `resources/views/components/ui/`
 - Project specific reusable components go in `resources/views/components/`
 - Partials go in `resources/views/partials/` (template partials and fragments, things that aren't really reusable go here)
+
+## Bard Content
+
+- `App\MutatorPlugins\AnnounceNewTabLinks` adds the icon and the "opens in a new tab" hint to each Bard link that has `target="_blank"`. Do not add a second hint in templates.
+
+## Tests
+
+- `composer test` is the gate. It fails when line coverage is not exactly 100% or type coverage is below 100%. Add the tests for a new PHP class in the same change.
+- `tests/Unit/ArchTest.php` enforces the strict preset (`final` classes, `declare(strict_types=1)`) and forbids `@phpstan-ignore` in `app/`. Fix the type, do not ignore the error.
+
+## Queues and Redis
+
+- `APP_NAME` sets the Redis and Horizon key prefixes. Herd runs one Redis for all local sites, so two projects with the same `APP_NAME` run each other's jobs.
+- `config/horizon.php` starts workers only for the `APP_ENV` values that it lists. When you add an environment, add it there, or Horizon processes no jobs.
+- Keep the job `timeout` less than the supervisor `timeout` (60s), and the supervisor `timeout` less than `REDIS_QUEUE_RETRY_AFTER` (90s). If not, Redis gives a running job to a second worker.
+- Prefixes do not isolate sites that share one Redis: `cache:clear` calls `flushdb()`. Give each site its own `REDIS_DB` and `REDIS_CACHE_DB`. Never make a Redis prefix from `base_path()`, because zero-downtime releases change the path on each deploy.
+
+## Newsletter
+
+- `SubscribeNewsletterController` validates the email address and returns `503` until a provider (for example Mailchimp or Kit) is connected. Put the credentials in `.env` and `config/services.php`, and fake the provider with `Http::fake()` in `tests/Feature/NewsletterTest.php`.
 
 === .ai/general rules ===
 
@@ -88,8 +109,8 @@ Comment placement decides the syntax, not the comment's length:
 You follow these principles when interacting:
 - **Don't make assumptions**: Always ask for follow up questions.
 - **Direct communication**: Communicate directly without sugarcoating (but don't say phrases like "let me be honest"). Be kind and polite, but always sincere.
-- **Surface inconsistencies**: Even if it does not relate to the instructed task directly, always mention inconsistencies in the surounding code about styling, naming conventions, formatting, or architectural patterns that make code difficult to read, maintain, or debug.
-- **Present trade-offs**: There are many ways to architecture and solve coding problems. The "right" way depends on many factors that you may not be aware off. Always consider the alternative aproaches and list the trade-offs.
+- **Surface inconsistencies**: Even if it does not relate to the instructed task directly, always mention inconsistencies in the surrounding code about styling, naming conventions, formatting, or architectural patterns that make code difficult to read, maintain, or debug.
+- **Present trade-offs**: There are many ways to architect and solve coding problems. The "right" way depends on many factors that you may not be aware of. Always consider the alternative approaches and list the trade-offs.
 - **Push back when you need**: If what you're being asked to do, violates your other "Principles", always push back, ask more questions, clarify, make sure it's what the user really wants and is aware of trade-offs.
 
 === .ai/statamic-mcp rules ===
@@ -233,6 +254,13 @@ When a tool returns an error:
 - Check the token scopes and the user permissions when you get a permission error
 - Writes with keys that are not fields inside a replicator set, grid row, bard set or group are refused (`security.reject_unknown_fields`)
 
+=== .ai/ui-sdk rules ===
+
+# ui-sdk Web Components
+
+- Before you use ui-sdk, follow the `ui-sdk` skill if it is installed, and read `node_modules/@ui-sdk/web/docs/llms.txt`.
+- To build a new component, also search `node_modules/@ui-sdk/web/docs/core.md` by heading, and read `rendering.md` in the same folder.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines
@@ -247,7 +275,7 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
 
 ## Conventions
 
@@ -337,6 +365,16 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - The application is served by Laravel Herd at `https?://[kebab-case-project-dir].test`. Use the `get-absolute-url` tool to generate valid URLs. Never run commands to serve the site. It is always available.
 - Use the `herd` CLI to manage services, PHP versions, and sites (e.g. `herd sites`, `herd services:start <service>`, `herd php:list`). Run `herd list` to discover all available commands.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
 
 === inertia-laravel/core rules ===
 

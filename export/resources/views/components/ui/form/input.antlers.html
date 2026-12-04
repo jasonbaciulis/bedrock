@@ -1,0 +1,25 @@
+---
+id: ''
+name: ''
+type: 'text'
+placeholder: ''
+autocomplete: ''
+character_limit: ''
+readonly: false
+class: ''
+x_model: ''
+x_change: ''
+---
+
+<input
+    {{ view:x_model | attribute:x-model }}
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    type="{{ view:type }}"
+    {{ view:class | attribute:class }}
+    {{ view:placeholder | attribute:placeholder }}
+    {{ view:character_limit | attribute:maxlength }}
+    {{ view:autocomplete | attribute:autocomplete }}
+    {{ view:readonly ?= 'readonly' }}
+    {{ view:x_change | attribute:@change }}
+/>

@@ -1,0 +1,33 @@
+---
+id: ''
+name: ''
+readonly: false
+class: ''
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/switch.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{#
+    x-model can't work because a switch has no value, and :checked can't because the checked attribute
+    stops form reset. checkedchange syncs the model because, unlike change, it also fires on reset.
+#}}
+<ui-switch
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    {{ view:readonly ?= 'read-only' }}
+    {{ if view:x_model }}
+        x-effect="$el.checked = Boolean({{ view:x_model }})"
+        @checkedchange="{{ view:x_model }} = $event.detail.value"
+    {{ /if }}
+    {{ view:x_change | attribute:@change }}
+    class="{{ ['focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-danger aria-invalid:ring-danger/20 data-checked:bg-primary data-unchecked:bg-input relative inline-flex h-4.5 w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:ring-3 aria-invalid:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default', view:class] | classes | collapse_whitespace }}"
+>
+    <ui-switch-thumb
+        class="bg-background pointer-events-none block size-4 rounded-full ring-0 transition-transform data-checked:translate-x-[calc(100%-2px)] motion-reduce:transition-none rtl:data-checked:-translate-x-[calc(100%-2px)]"
+    ></ui-switch-thumb>
+</ui-switch>

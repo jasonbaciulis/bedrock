@@ -1,0 +1,16 @@
+---
+class: ''
+---
+
+<ui-carousel-viewport
+    class="focus-visible:ring-ring/50 col-start-2 row-start-1 block w-full scrollbar-none rounded-lg outline-none group-data-[orientation=vertical]/carousel:col-start-1 group-data-[orientation=vertical]/carousel:row-start-2 focus-visible:ring-3"
+>
+    <ui-carousel-content
+        class="{{ [
+            'flex gap-(--carousel-gap) data-[orientation=vertical]:flex-col',
+            view:class,
+        ] | classes | collapse_whitespace }}"
+    >
+        {{ slot }}
+    </ui-carousel-content>
+</ui-carousel-viewport>

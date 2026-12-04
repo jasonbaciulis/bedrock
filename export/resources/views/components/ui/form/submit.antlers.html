@@ -6,7 +6,7 @@ class: ''
 <s:partial:components.ui.button
     as="button"
     type="submit"
-    x_disabled="form.processing || form.hasErrors"
+    x_disabled="form.processing"
     :class="view:class"
 >
     <s:partial:components.ui.spinner x_show="form.processing" />

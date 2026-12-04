@@ -25,3 +25,4 @@ yarn-error.log
 /public/css/
 /public/js/
 .vercel
+/.claude/settings.local.json

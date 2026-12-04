@@ -1,0 +1,81 @@
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/ranking.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{ ranked_keys = value ?: (options | keys) }}
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <ui-ranking
+            class="grid gap-3"
+            @valuechange="$event.detail.reason !== 'reset' && form.validate('{{ handle }}')"
+        >
+            <ui-ranking-list id="{{ id }}" class="grid gap-2 [counter-reset:ranking]">
+                {{ foreach:ranked_keys as="option_key" }}
+                    <ui-ranking-item
+                        value="{{ option_key }}"
+                        aria-describedby="{{ id }}-hint"
+                        class="bg-background border-border text-foreground in-data-invalid:border-danger aria-selected:border-ring focus-visible:border-ring focus-visible:ring-ring/50 flex items-center gap-3 rounded-lg border py-2 ps-1 pe-2 text-sm outline-none select-none [counter-increment:ranking] focus-visible:ring-3 data-dragging:relative data-dragging:z-10 data-dragging:translate-x-(--drag-x) data-dragging:translate-y-(--drag-y) data-grabbed:shadow-lg"
+                    >
+                        <ui-ranking-handle
+                            class="text-muted-foreground flex size-6 shrink-0 cursor-grab touch-none items-center justify-center in-data-dragging:cursor-grabbing"
+                        >
+                            <s:svg src="heroicons/outline/bars-3" class="size-4" />
+                        </ui-ranking-handle>
+                        <span
+                            aria-hidden="true"
+                            class="bg-muted text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-medium tabular-nums before:content-[counter(ranking)]"
+                        ></span>
+                        <span class="min-w-0 flex-1 font-medium wrap-break-word">
+                            {{ options[option_key] ?? option_key }}
+                        </span>
+                        <s:include:components.ui.button
+                            as="ui-ranking-top"
+                            variant="ghost"
+                            size="xs"
+                            class="cursor-pointer data-disabled:invisible"
+                        >
+                            <s:svg src="heroicons/outline/arrow-up" />
+                            Top
+                        </s:include:components.ui.button>
+                        <input type="hidden" name="{{ name }}[]" value="{{ option_key }}" />
+                    </ui-ranking-item>
+                {{ /foreach:ranked_keys }}
+            </ui-ranking-list>
+            <div class="flex flex-wrap gap-2">
+                <ui-ranking-move value="up">
+                    <s:include:components.ui.button
+                        as="button"
+                        variant="outline"
+                        size="sm"
+                        class="aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+                    >
+                        <s:svg src="heroicons/outline/chevron-up" />
+                        Move up
+                    </s:include:components.ui.button>
+                </ui-ranking-move>
+                <ui-ranking-move value="down">
+                    <s:include:components.ui.button
+                        as="button"
+                        variant="outline"
+                        size="sm"
+                        class="aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+                    >
+                        <s:svg src="heroicons/outline/chevron-down" />
+                        Move down
+                    </s:include:components.ui.button>
+                </ui-ranking-move>
+            </div>
+            <span id="{{ id }}-hint" class="sr-only">
+                Select an item, then use Move up or Move down. Or press Space to pick it up, the
+                arrow keys to move it, Home or End to move it to the top or bottom, Space to drop it
+                and Escape to cancel.
+            </span>
+        </ui-ranking>
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>

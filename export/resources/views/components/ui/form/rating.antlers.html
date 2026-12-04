@@ -1,0 +1,45 @@
+---
+id: ''
+name: ''
+max: 5
+half_stars: false
+readonly: false
+class: ''
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/rating.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-rating
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    {{ view:max | attribute:max }}
+    {{ view:half_stars ?= 'step="0.5"' }}
+    {{ view:readonly ?= 'read-only' }}
+    {{ view:x_model | attribute:x-model }}
+    {{ view:x_change | attribute:@change }}
+    class="{{ ['flex flex-wrap gap-1 data-disabled:opacity-50', view:class] | classes | collapse_whitespace }}"
+>
+    <template>
+        <ui-rating-item
+            class="{{ ['relative block cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default', 'size-6 **:data-[slot=rating-radio]:after:absolute **:data-[slot=rating-radio]:after:-inset-y-0.5', '**:data-[slot=rating-radio]:after:-inset-x-0.5' => !view:half_stars, '**:data-[slot=rating-radio]:after:inset-x-0' => view:half_stars] | classes | collapse_whitespace }}"
+        >
+            <s:svg
+                src="heroicons/outline/star"
+                class="text-muted-foreground pointer-events-none absolute inset-0 size-full"
+            />
+            <span
+                class="pointer-events-none absolute inset-y-0 inset-s-0 w-[calc(var(--rating-fill)*100%)] overflow-hidden"
+            >
+                <s:svg
+                    src="heroicons/solid/star"
+                    class="text-primary absolute inset-y-0 inset-s-0 aspect-square h-full w-auto max-w-none"
+                />
+            </span>
+        </ui-rating-item>
+    </template>
+</ui-rating>

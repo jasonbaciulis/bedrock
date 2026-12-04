@@ -1,73 +1,37 @@
 ---
+label: ''
 orientation: 'horizontal'
-opts: ''
+align: 'start'
+loop: false
+default_page: ''
+slides_per_page: 1
 class: ''
-content_class: ''
 ---
 
 {{#
-    Carousel component similar to shadcn/ui carousel Uses Embla Carousel with Alpine.js state management
-    Available options: https://www.embla-carousel.com/api/options/
+    A number in slides_per_page also sets how many slides show. With 'auto', set the
+    --carousel-slides-per-view variable per breakpoint in class, e.g.
+    'lg:[--carousel-slides-per-view:3]'.
 #}}
 
 {{ once }}
     {{ push:scripts }}
-        <s:vite src="resources/js/embla.js" />
+        <s:vite src="resources/js/components/carousel.js" />
     {{ /push:scripts }}
 {{ /once }}
-<div
-    class="{{ ['relative outline-none', view:class] | classes | collapse_whitespace }}"
-    role="region"
-    aria-roledescription="carousel"
-    x-data="{
-        emblaApi: null,
-        orientation: '{{ view:orientation }}',
-        canScrollPrev: false,
-        canScrollNext: false,
-
-        init() {
-            const options = {
-                axis: this.orientation === 'horizontal' ? 'x' : 'y',
-                {{ view:opts }}
-            };
-
-            this.emblaApi = window.EmblaCarousel(this.$refs.viewport, options);
-
-            this.updateScrollButtons();
-            this.emblaApi.on('select', () => this.updateScrollButtons());
-            this.emblaApi.on('reInit', () => this.updateScrollButtons());
-        },
-
-        updateScrollButtons() {
-            if (!this.emblaApi) return;
-            this.canScrollPrev = this.emblaApi.canScrollPrev();
-            this.canScrollNext = this.emblaApi.canScrollNext();
-        },
-
-        scrollPrev() {
-            if (this.emblaApi) this.emblaApi.scrollPrev();
-        },
-
-        scrollNext() {
-            if (this.emblaApi) this.emblaApi.scrollNext();
-        },
-    }"
-    x-init="init()"
-    @keydown.left.prevent="scrollPrev()"
-    @keydown.right.prevent="scrollNext()"
-    tabindex="0"
+<ui-carousel
+    aria-label="{{ view:label }}"
+    orientation="{{ view:orientation }}"
+    align="{{ view:align }}"
+    {{ (view:loop | to_bool) ?= 'loop' }}
+    {{ view:default_page | attribute:default-page }}
+    {{ view:slides_per_page | attribute:slides-per-page }}
+    {{ (view:slides_per_page | is_numeric) ?= 'style="--carousel-slides-per-view: {view:slides_per_page}"' }}
+    class="{{ [
+        'group/carousel grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 [--carousel-gap:--spacing(4)]',
+        'data-[orientation=vertical]:grid-cols-1 data-[orientation=vertical]:justify-items-center',
+        view:class,
+    ] | classes | collapse_whitespace }}"
 >
-    <div x-ref="viewport" class="overflow-hidden">
-        <div
-            class="{{ ['flex', view:content_class] | classes | collapse_whitespace }}"
-            :class="{
-                '-ml-4': orientation === 'horizontal',
-                '-mt-4 flex-col': orientation === 'vertical',
-            }"
-        >
-            {{ slot:content }}
-        </div>
-    </div>
-
-    {{ slot:nav }}
-</div>
+    {{ slot }}
+</ui-carousel>

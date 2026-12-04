@@ -1,14 +1,11 @@
 ---
-id: ''
 display: ''
 hide_display: false
-class: 'text-foreground'
+class: 'text-foreground text-sm/none font-medium'
 ---
 
-<label
-    id="{{ view:id }}-label"
-    class="{{ ['block', 'sr-only' => view:hide_display, view:class] | classes | collapse_whitespace }}"
-    for="{{ view:id }}"
+<ui-field-label
+    class="{{ ['block cursor-pointer select-none', 'sr-only' => view:hide_display, view:class] | classes | collapse_whitespace }}"
 >
     {{ view:display }}
-</label>
+</ui-field-label>

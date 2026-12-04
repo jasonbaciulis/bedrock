@@ -1,0 +1,51 @@
+@utility transition-toast {
+    @apply ease-out-quint transition-[translate,scale,opacity,height] duration-500 motion-reduce:transition-[opacity,height];
+
+    --toast-scale: max(0, 1 - var(--toast-index) * 0.1);
+    --toast-y: calc(
+        -1 * var(--toast-index) * --spacing(3) - (1 - var(--toast-scale)) *
+            var(--toast-front-height)
+    );
+    translate: calc(var(--toast-x, 0px) + var(--toast-swipe-x, 0px))
+        calc(var(--toast-y) + var(--toast-swipe-y, 0px));
+    scale: var(--toast-scale);
+
+    &:not([data-front], [data-expanded]) > * {
+        opacity: 0;
+    }
+
+    &[data-swiping] {
+        @apply transition-none;
+    }
+
+    &[data-expanded] {
+        --toast-scale: 1;
+        --toast-y: calc(-1 * (var(--toast-offset) + var(--toast-index) * --spacing(3)));
+    }
+
+    /* Must stay after [data-expanded]: a toast added to an expanded stack still enters from below. */
+    &[data-starting-style] {
+        --toast-y: 150%;
+    }
+
+    &[data-ending-style]:not([data-swipe-direction]) {
+        opacity: 0;
+    }
+
+    &[data-front][data-ending-style]:not([data-swipe-direction]) {
+        opacity: 1;
+        --toast-y: 150%;
+    }
+
+    &[data-ending-style][data-swipe-direction='down'] {
+        --toast-y: 150%;
+    }
+
+    &[data-ending-style][data-swipe-direction='left'] {
+        --toast-x: -150%;
+    }
+
+    &[data-ending-style][data-swipe-direction='right'] {
+        --toast-x: 150%;
+    }
+}

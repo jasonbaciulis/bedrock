@@ -14,7 +14,7 @@ use function Laravel\Prompts\info;
 
 final class StarterKitPostInstall
 {
-    public const string PHP_VERSION = '^8.5';
+    public const string PHP_VERSION = '^8.4';
 
     /**
      * The Statamic skeleton ships these, and `export_paths` can only overwrite files,
@@ -271,12 +271,14 @@ final class StarterKitPostInstall
             ],
             'post-update-cmd' => [
                 '@php artisan vendor:publish --tag=laravel-assets --ansi --force',
-                '@php artisan boost:update --ansi',
                 '@update:requirements',
+                '@php artisan boost:update --ansi',
             ],
             'update:requirements' => [
                 'composer bump',
                 'bunx npm-check-updates -u',
+                'bun install',
+                'bun run sync:skills',
             ],
             'lint' => [
                 'rector',

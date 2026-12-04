@@ -1,0 +1,38 @@
+---
+id: ''
+name: ''
+options: ''
+default_value: ''
+class: 'grid gap-4'
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/radio.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{# A slot replaces the markup of each option. It receives value, option and id. #}}
+<ui-radio-group
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    {{ view:default_value | attribute:default-value }}
+    {{ view:x_model | attribute:x-model }}
+    {{ view:x_change | attribute:@change }}
+    {{ view:class | attribute:class }}
+>
+    {{ foreach:options as="value|option" }}
+        {{ if slot }}
+            {{ slot :value="value" :option="option" id="{view:id}-{value | slugify}-option" }}
+        {{ else }}
+            <label class="text-foreground flex items-center gap-3 font-normal">
+                <s:include:components.ui.form.radio
+                    id="{view:id}-{value | slugify}-option"
+                    :value="value"
+                />
+                {{ option ?? value }}
+            </label>
+        {{ /if }}
+    {{ /foreach:options }}
+</ui-radio-group>

@@ -1,0 +1,22 @@
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/field.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-field-set>
+    <fieldset>
+        <legend
+            class="{{ ['mb-1.5 font-medium text-base', 'sr-only' => hide_display] | classes | collapse_whitespace }}"
+        >
+            {{ display }}
+        </legend>
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" class="mb-3" />
+        {{ /if }}
+        <div class="grid gap-x-8 gap-y-6 md:grid-cols-12">
+            {{ fields }}
+                <s:partial:components.ui.form.statamic-field />
+            {{ /fields }}
+        </div>
+    </fieldset>
+</ui-field-set>

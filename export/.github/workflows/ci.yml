@@ -85,6 +85,9 @@ jobs:
       - name: Run PHPStan
         run: composer test:types
 
+      - name: Check type coverage
+        run: composer test:type-coverage
+
       - name: Run unit tests
         run: composer test:unit
 

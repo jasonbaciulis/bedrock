@@ -1,15 +1,18 @@
 ---
-class: ''
-list_class: ''
+default_value: ''
+hidden_until_found: false
+class: 'flex flex-col gap-2'
 ---
 
-<div
-    x-data="{ activeTab: 1 }"
-    class="{{ ['flex flex-col gap-2', view:class] | classes | collapse_whitespace }}"
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/tabs.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-tabs
+    {{ view:default_value | attribute:default-value }}
+    {{ view:hidden_until_found ?= 'hidden-until-found' }}
+    {{ view:class | attribute:class }}
 >
-    <div role="tablist" aria-orientation="horizontal" {{ view:list_class | attribute:class }}>
-        {{ slot:list }}
-    </div>
-
-    {{ slot:panels }}
-</div>
+    {{ slot }}
+</ui-tabs>

@@ -12,10 +12,12 @@ variants:
   danger: 'btn--danger'
   link: 'btn--link'
 sizes:
+  xs: 'btn--xs'
   sm: 'btn--sm'
   lg: 'btn--lg'
   xl: 'btn--xl'
   icon: 'btn--icon'
+  icon-xs: 'btn--icon-xs'
   icon-sm: 'btn--icon-sm'
   icon-lg: 'btn--icon-lg'
 link_type: 'url'
@@ -28,6 +30,7 @@ code: ''
 target_blank: false
 disabled: false
 class: ''
+id: ''
 aria_label: ''
 aria_controls: ''
 aria_current: false
@@ -55,10 +58,10 @@ type: 'button'
             )}}
             {{ view:target_blank ?= 'target="_blank"' }}
         {{ /if }}
-        {{ slot:attributes }}
         {{ if view:link_type == 'code' }} x-data @click.prevent="{{ view:code }}" {{ /if }}
         {{ view:as == 'button' ?= 'type="{view:type}"' }}
         {{ view:disabled ?= 'disabled' }}
+        {{ view:id | attribute:id }}
         {{ view:x_ref | attribute:x-ref }}
         {{ view:aria_label | attribute:aria-label }}
         {{ view:aria_controls | attribute:aria-controls }}

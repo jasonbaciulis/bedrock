@@ -1,0 +1,60 @@
+---
+form_handle: ''
+success_message: 'Thank you for your submission.'
+submit_label: 'Submit'
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <script src="/vendor/statamic/frontend/js/helpers.js" defer></script>
+        <s:vite src="resources/js/components/statamic-form.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<s:form:create
+    :in="view:form_handle"
+    id="form-{view:form_handle}"
+    csrf="false"
+    x-ref="form"
+    novalidate="novalidate"
+    js="alpine:form"
+>
+    {{ if form_restricted }}
+        <s:partial:components.ui.alert variant="notice" :title="form_restriction_message" />
+    {{ else }}
+        <div x-data="StatamicForm">
+            <template x-if="success">
+                <s:partial:components.ui.alert
+                    variant="success"
+                    role="alert"
+                    :title="view:success_message"
+                    class="mb-8"
+                />
+            </template>
+
+            {{# Full static caching replaces the token in a plain `_token` input, so we set `csrf="false"` on the form. #}}
+            <input type="hidden" name="_token" value="{{ csrf_token }}" />
+
+            <s:partial:components.ui.form.honeypot
+                model="form.{honeypot}"
+                :handle="honeypot"
+                :form_handle="view:form_handle"
+            />
+
+            <s:partial:components.ui.form.error-summary />
+
+            <div class="divide-border space-y-12 divide-y">
+                {{ sections }}
+                    <div class="{{ !last ?= 'pb-12' }} grid gap-x-8 gap-y-6 md:grid-cols-12">
+                        {{ fields }}
+                            <s:partial:components.ui.form.statamic-field />
+                        {{ /fields }}
+                    </div>
+                {{ /sections }}
+            </div>
+
+            <div class="pt-8">
+                <s:partial:components.ui.form.submit :label="view:submit_label" />
+            </div>
+        </div>
+    {{ /if }}
+</s:form:create>

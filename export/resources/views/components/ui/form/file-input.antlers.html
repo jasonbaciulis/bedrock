@@ -1,0 +1,65 @@
+---
+id: ''
+name: ''
+multiple: false
+max_files: ''
+class: 'grid gap-2'
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/file-input.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-file-input
+    name="{{ view:name }}{{ view:multiple ?= '[]' }}"
+    {{ view:multiple ?= 'multiple' }}
+    {{ (view:multiple ? view:max_files : '') | attribute:max-files }}
+    {{ view:x_change | attribute:@valuechange }}
+    {{ view:class | attribute:class }}
+>
+    <ui-file-input-dropzone
+        class="border-ring text-muted-foreground in-data-invalid:border-danger data-drag-accept:border-primary data-drag-accept:bg-muted data-drag-reject:border-danger data-drag-reject:bg-danger/5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-dashed p-4 text-center text-sm transition-colors data-disabled:opacity-50"
+    >
+        <s:svg src="heroicons/outline/cloud-arrow-up" class="size-5 shrink-0" />
+        <p class="flex flex-wrap items-baseline justify-center gap-x-1">
+            Drag &amp; drop here or
+            <ui-file-input-trigger>
+                <s:partial:components.ui.button
+                    as="button"
+                    variant="link"
+                    class="h-auto aria-invalid:not-focus-visible:ring-0"
+                    :id="view:id"
+                >
+                    {{ view:multiple ? 'choose files' : 'choose a file' }}
+                </s:partial:components.ui.button>
+            </ui-file-input-trigger>
+        </p>
+    </ui-file-input-dropzone>
+    <ui-file-input-list aria-label="Files" class="grid gap-2 not-has-[ui-file-input-item]:hidden">
+        <template>
+            <ui-file-input-item
+                class="border-border bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex items-center gap-2 rounded-xl border p-2 text-sm outline-none focus-visible:ring-3"
+            >
+                <span
+                    class="bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg"
+                >
+                    <s:svg src="heroicons/outline/document" class="size-4" />
+                </span>
+                <span class="min-w-0 flex-1 leading-tight">
+                    <span data-file="name" class="block truncate font-medium"></span>
+                    <span
+                        data-file="size"
+                        class="text-muted-foreground mt-0.5 block truncate text-xs tabular-nums"
+                    ></span>
+                </span>
+                <ui-file-input-item-remove>
+                    <s:partial:components.ui.button as="button" variant="ghost" size="icon-xs">
+                        <s:svg src="heroicons/outline/x-mark" />
+                    </s:partial:components.ui.button>
+                </ui-file-input-item-remove>
+            </ui-file-input-item>
+        </template>
+    </ui-file-input-list>
+</ui-file-input>

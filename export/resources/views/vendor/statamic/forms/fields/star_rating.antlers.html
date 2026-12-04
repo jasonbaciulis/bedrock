@@ -1,0 +1,18 @@
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.rating
+            :id="id"
+            :name="name"
+            :max="max_stars"
+            :half_stars="allow_half_stars"
+            :readonly="visibility === 'read_only'"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>

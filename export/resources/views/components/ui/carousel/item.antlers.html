@@ -1,0 +1,12 @@
+---
+class: ''
+---
+
+<ui-carousel-item
+    class="{{ [
+        'block min-w-0 shrink-0 grow-0 basis-[calc((100%-(var(--carousel-slides-per-view,1)-1)*var(--carousel-gap))/var(--carousel-slides-per-view,1))]',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+</ui-carousel-item>

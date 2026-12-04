@@ -1,0 +1,17 @@
+{{# Statamic renders the field variable with resources/views/vendor/statamic/forms/fields/[underlying fieldtype handle]. #}}
+{{ if type === 'hidden_input' }}
+    <input
+        type="hidden"
+        name="{{ handle }}"
+        x-model.fill="form.{{ handle }}"
+        value="{{ antlers_expression | antlers }}"
+    />
+{{ else }}
+    <template x-if="{{ show_field }}">
+        <div
+            class="{{ ['grid content-start gap-3', 'md:col-span-3' => width == '25', 'md:col-span-4' => width == '33', 'md:col-span-6' => width == '50', 'md:col-span-8' => width == '66', 'md:col-span-9' => width == '75', 'md:col-span-12' => width == '100'] | classes | collapse_whitespace }}"
+        >
+            {{ field }}
+        </div>
+    </template>
+{{ /if }}

@@ -1,0 +1,78 @@
+---
+id: ''
+name: ''
+options: ''
+placeholder: ''
+multiple: false
+class: ''
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/select.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-select
+    {{ if view:name }}
+        name="{{ view:name }}{{ view:multiple ?= '[]' }}"
+    {{ /if }}
+    {{ view:multiple ?= 'multiple' }}
+    placeholder="{{ view:placeholder ?: 'Select an option…' }}"
+    {{ view:x_model | attribute:x-model }}
+    {{ view:x_change | attribute:@change }}
+    class="{{ ['block', view:class] | classes | collapse_whitespace }}"
+>
+    <ui-select-trigger>
+        <button
+            type="button"
+            {{ view:id | attribute:id }}
+            class="border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-danger aria-invalid:ring-danger/20 hover:bg-accent data-placeholder:text-muted-foreground flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border bg-transparent ps-2.5 pe-2 text-start text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3"
+        >
+            {{ if slot:icon }}
+                <ui-select-value-icon
+                    class="flex shrink-0 empty:hidden [&_svg]:size-4"
+                ></ui-select-value-icon>
+            {{ /if }}
+            <ui-select-value class="min-w-0 flex-1 truncate"></ui-select-value>
+            <s:svg
+                src="heroicons/outline/chevron-down"
+                class="text-muted-foreground size-4 shrink-0"
+            />
+        </button>
+    </ui-select-trigger>
+
+    <ui-select-content
+        hidden
+        side-offset="6"
+        class="bg-popover text-popover-foreground ring-foreground/10 transition-popover max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) scroll-py-1 overflow-y-auto overscroll-contain rounded-lg p-1 text-sm shadow-md ring-1 outline-hidden"
+    >
+        {{# options is a `value => label` map, or a list of arrays with `value`, `label` and any extra keys for slot:item and slot:icon. #}}
+        {{ foreach:options as="key|option" }}
+            {{ option_value = option:value ?? key }}
+            {{ option_label = option:label ?? option }}
+            <ui-select-item
+                value="{{ option_value | entities }}"
+                label="{{ option_label | entities }}"
+                class="data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-md py-1 ps-1.5 pe-8 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50"
+            >
+                {{ if slot:icon }}
+                    <ui-select-item-icon class="flex shrink-0 [&_svg]:size-4">
+                        {{ slot:icon :value="option_value" :label="option_label" :item="option" }}
+                    </ui-select-item-icon>
+                {{ /if }}
+                {{ if slot:item }}
+                    {{ slot:item :value="option_value" :label="option_label" :item="option" }}
+                {{ else }}
+                    {{ option_label | entities }}
+                {{ /if }}
+                <ui-select-item-indicator
+                    class="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center"
+                >
+                    <s:svg src="heroicons/outline/check" class="size-4" />
+                </ui-select-item-indicator>
+            </ui-select-item>
+        {{ /foreach:options }}
+    </ui-select-content>
+</ui-select>

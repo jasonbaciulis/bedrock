@@ -1,0 +1,20 @@
+---
+variant: 'ghost'
+size: 'lg'
+class: 'gap-1'
+---
+
+<ui-navigation-menu-trigger>
+    <s:partial:components.ui.button
+        as="button"
+        :variant="view:variant"
+        :size="view:size"
+        :class="['group', view:class] | classes"
+    >
+        {{ slot }}
+        <s:svg
+            src="heroicons/outline/chevron-down"
+            class="relative top-px size-3 transition duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none"
+        />
+    </s:partial:components.ui.button>
+</ui-navigation-menu-trigger>

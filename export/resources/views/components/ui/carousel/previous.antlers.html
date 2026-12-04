@@ -1,18 +1,24 @@
 ---
 variant: 'outline'
-size: 'icon'
+size: 'icon-sm'
 class: ''
 ---
 
-<s:partial:components.ui.button
-    as="button"
-    :variant="view:variant"
-    :size="view:size"
-    class="{{ view:class }} absolute rounded-full"
-    aria_label="Previous slide"
-    x_class="orientation === 'horizontal' ? 'top-1/2 -left-12 -translate-y-1/2' : '-top-12 left-1/2 -translate-x-1/2 rotate-90'"
-    x_disabled="!canScrollPrev"
-    x_click="scrollPrev()"
->
-    <s:svg src="heroicons/outline/arrow-left" />
-</s:partial:components.ui.button>
+<ui-carousel-previous class="col-start-1 row-start-1 flex">
+    <s:partial:components.ui.button
+        as="button"
+        :variant="view:variant"
+        :size="view:size"
+        class="{{ [
+            'touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50 group-data-[orientation=vertical]/carousel:rotate-90',
+            view:class,
+        ] | classes | collapse_whitespace }}"
+    >
+        <s:svg src="heroicons/outline/chevron-left" />
+        <span class="sr-only">
+            Previous
+            <span class="hidden group-[[slides-per-page='1']]/carousel:inline">slide</span>
+            <span class="group-[[slides-per-page='1']]/carousel:hidden">page</span>
+        </span>
+    </s:partial:components.ui.button>
+</ui-carousel-previous>

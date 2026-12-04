@@ -16,18 +16,26 @@
         <template x-if="submitFailure === 'unknown'">
             <p>We could not send the form. Please try again.</p>
         </template>
-        <ul x-show="form.hasErrors" class="space-y-1">
+        {{# Statamic sends a form-level error, such as a closed form, under the `*` key and without field errors. #}}
+        <template x-if="form.invalid('*')">
+            <p x-text="form.errors['*']"></p>
+        </template>
+        <ul x-show="form.hasErrors && !form.invalid('*')" class="space-y-1">
             {{ fields }}
-                <template x-if="form.invalid('{{ handle }}')">
-                    <li>
-                        <a
-                            href="#{{ id }}"
-                            class="underline hover:no-underline"
-                            x-text="form.errors['{{ handle }}']"
-                            @click.prevent="focusField"
-                        ></a>
-                    </li>
-                </template>
+                {{ if type === 'group' }}
+                    {{ *recursive fields* }}
+                {{ else }}
+                    <template x-if="form.invalid('{{ handle }}')">
+                        <li>
+                            <a
+                                href="#{{ id }}"
+                                class="underline hover:no-underline"
+                                x-text="form.errors['{{ handle }}']"
+                                @click.prevent="focusField('{{ id }}')"
+                            ></a>
+                        </li>
+                    </template>
+                {{ /if }}
             {{ /fields }}
         </ul>
     </div>

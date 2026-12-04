@@ -135,6 +135,14 @@
                         <s:partial:components.ui.button
                             as="button"
                             variant="outline"
+                            size="icon-xs"
+                            aria_label="Add item"
+                        >
+                            <s:svg src="heroicons/outline/plus" />
+                        </s:partial:components.ui.button>
+                        <s:partial:components.ui.button
+                            as="button"
+                            variant="outline"
                             size="icon-sm"
                             aria_label="Add item"
                         >
@@ -167,8 +175,10 @@
             </div>
             <dl class="space-y-10">
                 <s:partial:partials.style-guide.alert-row variant="success" />
-                <s:partial:partials.style-guide.alert-row variant="info" />
+                <s:partial:partials.style-guide.alert-row variant="notice" />
                 <s:partial:partials.style-guide.alert-row variant="warning" />
+                <s:partial:partials.style-guide.alert-row variant="tip" />
+                <s:partial:partials.style-guide.alert-row variant="important" />
                 <s:partial:partials.style-guide.alert-row variant="error" />
             </dl>
         </div>

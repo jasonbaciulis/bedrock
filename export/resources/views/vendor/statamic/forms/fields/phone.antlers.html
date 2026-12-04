@@ -1,0 +1,24 @@
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.input-group>
+            <s:include:components.ui.form.input-group-addon>
+                <s:svg src="heroicons/outline/phone" />
+            </s:include:components.ui.form.input-group-addon>
+            <s:include:components.ui.form.input
+                :id="id"
+                :name="name"
+                type="tel"
+                :autocomplete="autocomplete ?? 'tel'"
+                :placeholder="placeholder"
+                :readonly="visibility === 'read_only'"
+                x_model="form.{handle}"
+                x_change="form.validate('{handle}')"
+            />
+        </s:include:components.ui.form.input-group>
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>
