@@ -48,6 +48,7 @@ export_paths:
   - resources/views
   - routes/console.php
   - routes/web.php
+  - stubs/bedrock-commands
   - tests
   - .blade.format.json
   - .env.example
