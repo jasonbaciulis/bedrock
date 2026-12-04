@@ -14,7 +14,7 @@ use function Laravel\Prompts\info;
 
 final class StarterKitPostInstall
 {
-    public const string PHP_VERSION = '^8.5';
+    public const string PHP_VERSION = '^8.4';
 
     /**
      * The Statamic skeleton ships these, and `export_paths` can only overwrite files,
