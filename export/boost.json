@@ -17,6 +17,11 @@
         "testing-best-practices",
         "configuring-horizon",
         "tailwindcss-development",
-        "debug-using-debugbar"
+        "debug-using-debugbar",
+        "format",
+        "playwriter",
+        "pr",
+        "reprompt",
+        "test-cover"
     ]
 }
