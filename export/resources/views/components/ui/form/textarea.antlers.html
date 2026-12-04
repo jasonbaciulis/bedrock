@@ -1,0 +1,23 @@
+---
+id: ''
+name: ''
+rows: 5
+placeholder: ''
+character_limit: ''
+readonly: false
+class: ''
+x_model: ''
+x_change: ''
+---
+
+<textarea
+    {{ view:x_model | attribute:x-model }}
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    rows="{{ view:rows }}"
+    {{ view:class | attribute:class }}
+    {{ view:placeholder | attribute:placeholder }}
+    {{ view:character_limit | attribute:maxlength }}
+    {{ view:readonly ?= 'readonly' }}
+    {{ view:x_change | attribute:@change }}
+></textarea>

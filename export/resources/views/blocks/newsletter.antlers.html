@@ -14,7 +14,7 @@
     x-cloak
     x-show="!isSubscribed"
     x-data="Newsletter({
-                form: $form('post', '/newsletter', {
+                form: $form('post', '{{ route:newsletter }}', {
                     email: '',
                     honeypot: '',
                 }),
@@ -34,40 +34,44 @@
         <form
             x-ref="form"
             x-show="!success"
+            novalidate
             @submit.prevent="submit()"
             class="mx-auto grid max-w-md gap-2"
         >
-            <div class="flex flex-col gap-3 md:flex-row">
-                <s:partial:components.ui.form.honeypot
-                    model="form.honeypot"
-                    handle="fax_number"
-                    :form_handle="newsletter_id"
-                />
-                <input type="hidden" name="_token" value="{{ csrf_token }}" />
+            <s:partial:components.ui.form.honeypot
+                model="form.honeypot"
+                handle="fax_number"
+                :form_handle="newsletter_id"
+            />
+            {{# Full static caching replaces the token in this input, so the form works on a cached page. #}}
+            <input type="hidden" name="_token" value="{{ csrf_token }}" />
 
-                <s:partial:components.ui.form.label
-                    id="{newsletter_id}-email"
-                    display="Email"
-                    hide_display="true"
-                />
-                <s:partial:components.ui.form.fields.text
-                    id="{newsletter_id}-email"
-                    model="form.email"
-                    handle="email"
-                    input_type="email"
-                    autocomplete="email"
-                    :placeholder="newsletter:input_placeholder"
-                />
+            <s:partial:components.ui.form.field
+                class="grid gap-2"
+                x_invalid="form.invalid('email')"
+            >
+                <div class="flex flex-col gap-3 md:flex-row">
+                    <s:partial:components.ui.form.label display="Email" hide_display="true" />
+                    <s:include:components.ui.form.input
+                        id="{newsletter_id}-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        :placeholder="newsletter:input_placeholder"
+                        x_model="form.email"
+                        x_change="form.validate('email')"
+                    />
 
-                <s:partial:components.ui.button
-                    class="shrink-0 sm:w-auto"
-                    type="submit"
-                    as="button"
-                    :label="newsletter:button_label"
-                />
-            </div>
+                    <s:partial:components.ui.button
+                        class="shrink-0 sm:w-auto"
+                        type="submit"
+                        as="button"
+                        :label="newsletter:button_label"
+                    />
+                </div>
 
-            <s:partial:components.ui.form.error handle="email" id="{newsletter_id}-email" />
+                <s:partial:components.ui.form.error handle="email" />
+            </s:partial:components.ui.form.field>
         </form>
 
         <template x-if="success">

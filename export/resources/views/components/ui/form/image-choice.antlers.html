@@ -1,0 +1,65 @@
+---
+id: ''
+name: ''
+options: ''
+multiple: false
+columns: 3
+aspect_ratio: '16/9'
+gap: 3
+default_value: ''
+x_model: ''
+x_change: ''
+---
+
+{{#
+    @container lets the column count follow the form column width, not the viewport. The image has an
+    empty alt because the label text already names the option.
+#}}
+{{ control = view:multiple ? 'checkbox' : 'radio' }}
+{{ grid_class = [
+    'grid',
+    'gap-2' => view:gap == 2,
+    'gap-3' => view:gap == 3,
+    'gap-4' => view:gap == 4,
+    '@xs:grid-cols-2' => view:columns >= 2,
+    '@lg:grid-cols-3' => view:columns == 3,
+    '@lg:grid-cols-3 @2xl:grid-cols-4' => view:columns == 4
+] | classes | collapse_whitespace }}
+{{ image_class = [
+    'bg-muted w-full rounded-md object-cover',
+    'aspect-square' => view:aspect_ratio == '1/1',
+    'aspect-4/3' => view:aspect_ratio == '4/3',
+    'aspect-3/2' => view:aspect_ratio == '3/2',
+    'aspect-video' => view:aspect_ratio == '16/9',
+    'aspect-3/4' => view:aspect_ratio == '3/4',
+    'aspect-2/3' => view:aspect_ratio == '2/3'
+] | classes }}
+<div class="@container">
+    <s:include
+        src="components.ui.form.{control}-group"
+        :id="view:id"
+        :name="view:name"
+        :options="view:options | key_by('key')"
+        :default_value="view:default_value"
+        :x_model="view:x_model"
+        :x_change="view:x_change"
+        :class="grid_class"
+    >
+        <s:include:components.ui.form.choice-card
+            :control="control"
+            :id="id"
+            :value="value"
+            :label="option:label ?? value"
+        >
+            {{ if option:image }}
+                <img
+                    src="{{ glide :src='option:image' width='800' }}"
+                    alt=""
+                    class="{{ image_class }}"
+                    loading="lazy"
+                    decoding="async"
+                />
+            {{ /if }}
+        </s:include:components.ui.form.choice-card>
+    </s:include>
+</div>

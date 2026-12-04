@@ -1,0 +1,18 @@
+---
+aria_label: ''
+class: ''
+---
+
+<div
+    role="group"
+    {{ view:aria_label | attribute:aria-label }}
+    class="{{ [
+        'flex w-fit items-stretch',
+        '[&>.btn]:focus-visible:relative [&>.btn]:focus-visible:z-10 [&>*>:first-child>.btn]:focus-visible:relative [&>*>:first-child>.btn]:focus-visible:z-10',
+        '[&>.btn:not(:last-child)]:rounded-e-none [&>:not(:last-child)>:first-child>.btn]:rounded-e-none',
+        '[&>.btn:not(:first-child)]:rounded-s-none [&>.btn:not(:first-child)]:border-s-0 [&>:not(:first-child)>:first-child>.btn]:rounded-s-none [&>:not(:first-child)>:first-child>.btn]:border-s-0',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+</div>

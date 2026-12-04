@@ -1,0 +1,15 @@
+---
+class: ''
+---
+
+{{# keep-mounted leaves the links in the server HTML for crawlers while the panel is closed. #}}
+<ui-navigation-menu-content
+    hidden
+    keep-mounted
+    class="{{ [
+        'absolute inset-s-0 top-0 max-h-(--panel-height) w-max overflow-y-auto p-1 transition-navigation-menu-content',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+</ui-navigation-menu-content>

@@ -4,14 +4,17 @@ blueprint: page
 title: Home
 template: default
 updated_by: 6d26d0a8-ff9c-4c3e-a25e-7e036508908c
-updated_at: 1794897053
+updated_at: 1796300989
 blocks:
   -
     id: ZbruxJDq
     type: hero_demo
     enabled: true
     title: 'The Foundation for your Statamic projects'
-    text: 'shadcn/ui style Alpine.js components that you can customize, extend, and build on. Plus page builder and CLI tools.'
+    text:
+      -
+        type: text
+        text: 'Years of Statamic best practices, page-builder patterns and accessible ui-sdk web components rolled into one agent-ready starter kit. Your project starts on a solid foundation, so you skip the plumbing and ship faster.'
     buttons:
       -
         id: KdAsb0Ad
@@ -26,7 +29,8 @@ blocks:
         link_type: url
         target_blank: false
         url: '#components'
-        variant: ghost
+        variant: secondary
+    video: 'https://youtu.be/CqfhlMizZy4?si=HdQfBZlY59T0UFhE'
   -
     id: s343JCRf
     type: style_guide
@@ -70,7 +74,21 @@ blocks:
             content:
               -
                 type: text
-                text: 'My goal is to make this the go-to Statamic starter kit for marketing sites. It uses a cleaner, more readable component tag syntax for Antlers introduced in Statamic 6, includes reusable Alpine.js components that cover ~90% of projects, and ships with block/set scaffolding commands to speed up your process.'
+                text: 'My goal is to make this the go-to Statamic starter kit for marketing, public sector and content-heavy editorial sites. It is built on '
+              -
+                type: text
+                marks:
+                  -
+                    type: link
+                    attrs:
+                      href: 'https://ui-sdk.dev/docs/web-components'
+                      rel: noopener
+                      target: _blank
+                      title: null
+                text: ui-sdk
+              -
+                type: text
+                text: ', so it ships with the components a site needs, like form fields, dialogs, menus, tabs, accordions and carousels, and you can easily build your own when a project needs something new. That covers 100% of projects. It also uses the cleaner component tag syntax for Antlers introduced in Statamic 6, and ships with block and set scaffolding commands to speed up your process.'
         type: item
         enabled: true
       -
@@ -89,11 +107,11 @@ blocks:
                   -
                     type: link
                     attrs:
-                      href: 'https://github.com/jasonbaciulis/bedrock/blob/main/export/README.md'
+                      href: 'https://github.com/jasonbaciulis/bedrock/blob/main/DOCUMENTATION.md'
                       rel: noopener
                       target: _blank
                       title: null
-                text: README.md
+                text: DOCUMENTATION.md
               -
                 type: text
                 text: ' and the code is pretty well commented with relevant links to officials '
@@ -111,6 +129,38 @@ blocks:
               -
                 type: text
                 text: .
+        type: item
+        enabled: true
+      -
+        id: mk7wq2cz
+        title: 'Why web components?'
+        text:
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'I love Alpine.js, but '
+              -
+                type: text
+                marks:
+                  -
+                    type: link
+                    attrs:
+                      href: 'https://ui-sdk.dev/docs/web-components'
+                      rel: noopener
+                      target: _blank
+                      title: null
+                text: ui-sdk
+              -
+                type: text
+                text: ' offers a much more complete library of web components and agent-ready behaviors to build your UI. It brings to web components the level of detail that only frameworks like React had until now. So I think it no longer makes sense to reinvent the wheel and build and maintain UI components in Alpine.js when something like ui-sdk exists.'
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'I still use Alpine.js for simple interactions, and to connect the Alpine.js driver of Statamic forms to the ui-sdk form components.'
         type: item
         enabled: true
       -
@@ -186,7 +236,7 @@ blocks:
             content:
               -
                 type: text
-                text: 'Yes, some heaver parts of code like Block/Set scaffolding commands have tests.'
+                text: 'Yes. Every pull request runs the full suite in CI: Pest tests with 100% code coverage and 100% type coverage, architecture tests, PHPStan, Pint, Rector and Prettier. Browser tests also visit every published page and fail on JavaScript errors or accessibility issues.'
         type: item
         enabled: true
       -
@@ -222,7 +272,27 @@ blocks:
             content:
               -
                 type: text
-                text: "Of course! This kit is as flexible as your code after a three-coffee streak. Just don't blame me if it becomes self-aware."
+                text: 'Yes, all of them. The components use '
+              -
+                type: text
+                marks:
+                  -
+                    type: link
+                    attrs:
+                      href: 'https://ui-sdk.dev/docs/web-components'
+                      rel: noopener
+                      target: _blank
+                      title: null
+                text: ui-sdk
+              -
+                type: text
+                text: ', a library of UI behaviors: keyboard navigation, focus, selection, dismissal, popups and the ARIA they need. ui-sdk renders no styles of its own, so each component is an Antlers partial with Tailwind classes that you own and change.'
+          -
+            type: paragraph
+            content:
+              -
+                type: text
+                text: 'When a project needs a component that ui-sdk does not ship, you build it from the same behaviors, and it gets the same keyboard, focus and right-to-left support. Bedrock is fully agent-ready: it includes the ui-sdk skill, so your AI coding agent can load it and build new components the correct way. ui-sdk can also make the interface itself usable by AI agents through WebMCP.'
         type: item
         enabled: true
       -
@@ -253,6 +323,6 @@ blocks:
         enabled: true
 seo:
   title: 'The Foundation for Statamic projects'
-  description: 'Features shadcn/ui style Alpine.js components that you can customize, extend, and build on. Plus a page builder with CLI tools.'
+  description: 'Agent-ready Statamic starter kit with accessible ui-sdk web components and a block page builder.'
   image: images/bedrock-screenshot-social.png
 ---

@@ -10,20 +10,36 @@ tabs:
             config:
               width: 100
               instructions: Optional
+              unless:
+                depth: 'equals 1'
           -
             handle: description
             field:
               display: Description
               type: text
+              unless:
+                depth: 'equals 1'
           -
             handle: badge
             field:
               display: Badge
               type: text
               instructions: 'Highlight menu item for example with a "New" badge'
+              unless:
+                depth: 'equals 1'
           -
-            handle: two_col_menu
+            handle: layout
             field:
-              display: 'Two column menu'
-              type: toggle
-              instructions: 'Used only in top level nav items that have children'
+              display: 'Panel layout'
+              type: select
+              default: list
+              options:
+                -
+                  key: list
+                  value: List
+                -
+                  key: two_columns
+                  value: 'Two columns'
+              instructions: 'Used only when the item has children.'
+              if:
+                depth: 1

@@ -83,4 +83,8 @@
 
     /* Spacing */
     --spacing-em: 1em;
+    --spacing-2em: 2em;
+
+    /* Easings */
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }

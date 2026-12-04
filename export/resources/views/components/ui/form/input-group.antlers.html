@@ -1,0 +1,19 @@
+---
+class: ''
+---
+
+{{# The group draws the border and the focus and error rings, so the slotted input drops its own. `x-data` gives the addon click handlers an Alpine scope outside a form. #}}
+<div
+    x-data
+    class="{{ [
+        'group/input-group border-input flex h-8 w-full min-w-0 items-center rounded-lg border transition-colors',
+        'has-[>input:disabled]:bg-input/50',
+        'has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50',
+        'has-[>input[aria-invalid=true]]:border-danger has-[>input[aria-invalid=true]]:ring-3 has-[>input[aria-invalid=true]]:ring-danger/20',
+        '[&>input]:h-full [&>input]:flex-1 [&>input]:rounded-none [&>input]:border-0 [&>input]:bg-transparent [&>input]:ring-0',
+        '[&>[data-slot=input-group-addon]+input]:ps-2 [&>input:has(+[data-slot=input-group-addon])]:pe-2',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+</div>

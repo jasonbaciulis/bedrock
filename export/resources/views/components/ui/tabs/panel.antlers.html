@@ -1,17 +1,14 @@
 ---
-name: ''
-alpine_property: 'activeTab'
+value: ''
+selected: false
+hidden_until_found: false
 class: ''
 ---
 
-<div
-    x-cloak
-    x-show="{{ view:alpine_property }} == '{{ view:name }}'"
-    id="tabpanel-{{ view:name }}"
-    aria-labelledby="tab-{{ view:name }}"
-    role="tabpanel"
-    :tabindex="{{ view:alpine_property }} == '{{ view:name }}' ? 0 : -1"
+<ui-tabs-panel
+    value="{{ view:value }}"
+    {{ if !view:selected }}{{ view:hidden_until_found ? 'hidden="until-found"' : 'hidden' }}{{ /if }}
     {{ view:class | attribute:class }}
 >
     {{ slot }}
-</div>
+</ui-tabs-panel>

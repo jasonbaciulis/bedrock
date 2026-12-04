@@ -13,6 +13,8 @@ CSS folder structure is based on ITCSS:
 */
 
 /* Configs */
+/* ui-sdk injects default styles into this layer at runtime. Declaring it first makes every later layer win. */
+@layer ui-sdk;
 @import 'tailwindcss';
 @import './config.css';
 
@@ -35,7 +37,14 @@ CSS folder structure is based on ITCSS:
 @import './components/typography.css';
 
 /* Utilities */
-@import './utilities/transition-collapsible.css';
+@import './utilities/transition-collapse.css';
+@import './utilities/transition-dialog.css';
+@import './utilities/transition-fade.css';
+@import './utilities/transition-menu.css';
+@import './utilities/transition-navigation-menu.css';
+@import './utilities/transition-popover.css';
+@import './utilities/transition-toast.css';
+@import './utilities/transition-tooltip.css';
 @import './utilities/container.css';
 @import './utilities/headings.css';
 @import './utilities/site-grid.css';

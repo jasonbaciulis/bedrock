@@ -12,3 +12,9 @@ fields:
       display: Text
   -
     import: buttons
+  -
+    handle: video
+    field:
+      display: Video
+      type: video
+      instructions: 'Shows in the video card of the component showcase.'

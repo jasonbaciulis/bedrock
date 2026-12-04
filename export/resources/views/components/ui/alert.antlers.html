@@ -9,14 +9,22 @@ variants:
     label: 'Success'
     icon: 'heroicons/outline/check-circle'
     container: 'border-success-200 bg-success-50 text-success-900'
-  info:
-    label: 'Information'
+  notice:
+    label: 'Notice'
     icon: 'heroicons/outline/information-circle'
     container: 'border-info-200 bg-info-50 text-info-900'
+  tip:
+    label: 'Tip'
+    icon: 'heroicons/outline/light-bulb'
+    container: 'border-warning-200 bg-warning-50 text-warning-900'
   warning:
     label: 'Warning'
     icon: 'heroicons/outline/exclamation-triangle'
     container: 'border-warning-200 bg-warning-50 text-warning-900'
+  important:
+    label: 'Error'
+    icon: 'heroicons/outline/bell-alert'
+    container: 'border-danger-200 bg-danger-50 text-danger-900'
   error:
     label: 'Error'
     icon: 'heroicons/outline/x-circle'
@@ -26,15 +34,17 @@ variants:
 {{# Pass role="alert" only when the alert appears after an action, because screen readers announce it immediately. #}}
 {{ variant_styles = view:variants[view:variant] }}
 <div
-    class="{{ ['grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 rounded-lg border px-4 py-3 text-sm', variant_styles:container, view:class] | classes | collapse_whitespace }}"
+    class="{{ ['grid grid-cols-[auto_1fr] gap-x-3 rounded-lg border px-4 py-3 text-sm', 'gap-y-0.5' => view:title || slot, variant_styles:container, view:class] | classes | collapse_whitespace }}"
     {{ view:role | attribute:role }}
 >
     <s:svg :src="variant_styles:icon" class="row-span-2 size-4 translate-y-0.5" />
-    <p class="col-start-2 font-medium">
-        <span class="sr-only">{{ variant_styles:label }}:</span>
-        {{ view:title }}
-        {{ slot }}
-    </p>
+    {{ if view:title || slot }}
+        <p class="col-start-2 font-medium">
+            <span class="sr-only">{{ variant_styles:label }}:</span>
+            {{ view:title }}
+            {{ slot }}
+        </p>
+    {{ /if }}
     {{ if view:description }}
         <p class="col-start-2">{{ view:description }}</p>
     {{ /if }}

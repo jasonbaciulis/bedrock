@@ -1,0 +1,27 @@
+---
+slide_count: 0
+label: 'Choose a page'
+class: ''
+---
+
+<ui-carousel-indicator-group
+    aria-label="{{ view:label }}"
+    class="{{ [
+        'col-start-2 row-start-2 flex justify-center gap-1 group-data-[orientation=vertical]/carousel:col-start-1 group-data-[orientation=vertical]/carousel:row-start-4',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ loop times="{view:slide_count}" }}
+        <ui-carousel-indicator>
+            <button
+                type="button"
+                aria-label="Page {{ count }}"
+                class="group/indicator focus-visible:ring-ring/50 grid size-6 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-3 [[hidden]]:hidden"
+            >
+                <span
+                    class="border-muted-foreground group-data-selected/indicator:border-primary group-data-selected/indicator:bg-primary size-2 rounded-full border transition-colors"
+                ></span>
+            </button>
+        </ui-carousel-indicator>
+    {{ /loop }}
+</ui-carousel-indicator-group>

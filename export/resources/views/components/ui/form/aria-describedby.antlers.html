@@ -1,3 +1,0 @@
-{{# format-ignore-start #}}
-:aria-describedby="['{{ if instructions }}{{ id }}-instructions{{ /if }}', form.invalid('{{ handle }}') && '{{ id }}-error', '{{ if character_limit }}{{ id }}-character-limit{{ /if }}'].filter(Boolean).join(' ') || false"
-{{# format-ignore-end #}}

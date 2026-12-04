@@ -1,14 +1,10 @@
 ---
-id: ''
 instructions: ''
 class: ''
 ---
 
-{{ if view:instructions }}
-    <p
-        class="{{ ['text-muted-foreground text-sm', view:class] | classes | collapse_whitespace }}"
-        id="{{ view:id }}-instructions"
-    >
-        {{ view:instructions }}
-    </p>
-{{ /if }}
+<ui-field-description
+    class="{{ ['text-muted-foreground block text-sm', view:class] | classes | collapse_whitespace }}"
+>
+    {{ view:instructions }}
+</ui-field-description>

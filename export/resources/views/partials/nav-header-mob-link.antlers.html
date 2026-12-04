@@ -1,0 +1,28 @@
+---
+url: ''
+title: ''
+badge: ''
+is_current: false
+is_external: false
+---
+
+<ui-popover-close>
+    <a
+        href="{{ view:url }}"
+        class="hover:text-muted-foreground flex items-center gap-2 text-2xl font-medium transition-colors"
+        {{ view:is_current ?= 'aria-current="page"' }}
+        {{ view:is_external ?= 'target="_blank"' }}
+    >
+        <span>
+            {{ view:title }}
+            {{ if view:is_external }}
+                <s:partial:components.ui.new-tab-hint />
+            {{ /if }}
+        </span>
+        {{ if view:badge }}
+            <s:partial:components.ui.badge variant="outline">
+                {{ view:badge }}
+            </s:partial:components.ui.badge>
+        {{ /if }}
+    </a>
+</ui-popover-close>

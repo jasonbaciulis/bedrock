@@ -1,0 +1,18 @@
+---
+class: ''
+---
+
+{{# Put the addon where it shows: before the input for a prefix, after it for a suffix. Unlike shadcn, there is no `order-*`, so the focus and reading order match what users see. #}}
+<div
+    data-slot="input-group-addon"
+    class="{{ [
+        'text-muted-foreground flex cursor-text items-center gap-2 text-sm font-medium select-none',
+        'first:ps-2.5 last:pe-2.5 first:has-[>.btn]:ps-1 last:has-[>.btn]:pe-1',
+        '[&>svg]:shrink-0 [&>svg:not([class*=size-])]:size-4 [&_button]:cursor-default',
+        'group-has-[>input:disabled]/input-group:opacity-50',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+    @click="if (! $event.target.closest('button, a')) $el.parentElement.querySelector('input')?.focus()"
+>
+    {{ slot }}
+</div>

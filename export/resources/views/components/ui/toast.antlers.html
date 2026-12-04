@@ -1,0 +1,71 @@
+---
+types:
+  success:
+    icon: 'heroicons/outline/check-circle'
+    class: 'group-data-[type=success]/toast:block'
+  info:
+    icon: 'heroicons/outline/information-circle'
+    class: 'group-data-[type=info]/toast:block'
+  warning:
+    icon: 'heroicons/outline/exclamation-triangle'
+    class: 'group-data-[type=warning]/toast:block'
+  error:
+    icon: 'heroicons/outline/x-circle'
+    class: 'text-danger group-data-[type=error]/toast:block'
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/toast.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-toast-region
+    side="bottom"
+    align="end"
+    class="inset-s-[env(safe-area-inset-left,0px)] mx-4 mb-4 h-(--toast-front-height) max-w-sm outline-none data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*(--spacing(3)))] sm:inset-s-auto sm:w-full"
+>
+    <template>
+        <ui-toast
+            class="{{ [
+                'group/toast bg-popover text-popover-foreground focus-visible:border-ring focus-visible:ring-ring/50 rounded-xl border shadow-lg outline-none select-none focus-visible:ring-3',
+                'absolute inset-x-0 bottom-0 z-[calc(1000-var(--toast-index))] h-(--toast-front-height) origin-bottom data-expanded:h-(--toast-height) data-front:h-(--toast-height)',
+                'after:absolute after:inset-x-0 after:top-full after:h-[calc(--spacing(3)+1px)]',
+                'transition-toast',
+            ] | classes | collapse_whitespace }}"
+        >
+            <div
+                class="ease-out-quint flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250"
+            >
+                {{ foreach:view:types as="type|type_styles" }}
+                    <s:svg
+                        :src="type_styles:icon"
+                        class="{{ ['hidden size-4 shrink-0', type_styles:class] | classes }}"
+                    />
+                {{ /foreach:view:types }}
+                <s:partial:components.ui.spinner
+                    class="hidden size-4 shrink-0 group-data-[type=loading]/toast:block"
+                />
+                <div class="flex min-w-0 flex-1 flex-col gap-1">
+                    <ui-toast-title class="text-sm font-medium"></ui-toast-title>
+                    <ui-toast-description
+                        class="text-muted-foreground text-sm"
+                    ></ui-toast-description>
+                </div>
+                <ui-toast-action>
+                    <button type="button" class="btn btn--primary btn--sm"></button>
+                </ui-toast-action>
+                <ui-toast-close>
+                    <s:partial:components.ui.button
+                        as="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria_label="Dismiss toast"
+                        class="text-muted-foreground hover:text-foreground relative after:absolute after:-inset-2"
+                    >
+                        <s:svg src="heroicons/outline/x-mark" />
+                    </s:partial:components.ui.button>
+                </ui-toast-close>
+            </div>
+        </ui-toast>
+    </template>
+</ui-toast-region>

@@ -1,18 +1,26 @@
 ---
 variant: 'outline'
-size: 'icon'
+size: 'icon-sm'
 class: ''
 ---
 
-<s:partial:components.ui.button
-    as="button"
-    :variant="view:variant"
-    :size="view:size"
-    class="{{ view:class }} absolute rounded-full"
-    aria_label="Next slide"
-    x_class="orientation === 'horizontal' ? 'top-1/2 -right-12 -translate-y-1/2' : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90'"
-    x_disabled="!canScrollNext"
-    x_click="scrollNext()"
+<ui-carousel-next
+    class="col-start-3 row-start-1 flex group-data-[orientation=vertical]/carousel:col-start-1 group-data-[orientation=vertical]/carousel:row-start-3"
 >
-    <s:svg src="heroicons/outline/arrow-right" />
-</s:partial:components.ui.button>
+    <s:partial:components.ui.button
+        as="button"
+        :variant="view:variant"
+        :size="view:size"
+        class="{{ [
+            'touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50 group-data-[orientation=vertical]/carousel:rotate-90',
+            view:class,
+        ] | classes | collapse_whitespace }}"
+    >
+        <s:svg src="heroicons/outline/chevron-right" />
+        <span class="sr-only">
+            Next
+            <span class="hidden group-[[slides-per-page='1']]/carousel:inline">slide</span>
+            <span class="group-[[slides-per-page='1']]/carousel:hidden">page</span>
+        </span>
+    </s:partial:components.ui.button>
+</ui-carousel-next>

@@ -28,7 +28,7 @@ fetchpriority: ''
                     {{ /if }}
                     src="{{ url }}"
                     alt="{{ alt }}"
-                    {{ if view:lazy }}loading="lazy"{{ /if }}
+                    {{ view:lazy ?= 'loading="lazy"' }}
                     decoding="async"
                     width="{{ width }}"
                     height="{{ height }}"
@@ -54,7 +54,7 @@ fetchpriority: ''
                     alt="{{ alt }}"
                     width="{{ view:w }}"
                     height="{{ view:h }}"
-                    {{ if view:lazy }}loading="lazy"{{ /if }}
+                    {{ view:lazy ?= 'loading="lazy"' }}
                     decoding="async"
                     {{ view:fetchpriority | attribute:fetchpriority }}
                 />

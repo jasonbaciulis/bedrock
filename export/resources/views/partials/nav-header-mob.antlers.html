@@ -1,95 +1,95 @@
-<s:nav
-    handle="header"
-    max_depth="2"
-    select="title|url|is_external|icon|badge|two_col_menu"
-    as="items"
+<div
+    x-data
+    x-init="matchMedia('(width >= 64rem)').addEventListener('change', (event) => event.matches && ($el.firstElementChild.open = false))"
+    class="flex lg:hidden"
 >
-    {{# Mobile menu #}}
-    <div
-        x-cloak
-        x-show="mobileNavOpen"
-        x-trap.noscroll="mobileNavOpen"
-        @keydown.escape="mobileNavOpen = false"
-        class="lg:hidden"
-        role="dialog"
-        aria-modal="true"
-    >
-        {{# Background backdrop #}}
-        <div x-cloak x-show="mobileNavOpen" class="fixed inset-0 z-10"></div>
-        <div
-            class="sm:ring-foreground/10 fixed inset-y-0 right-0 z-10 flex w-full flex-col justify-between overflow-y-auto bg-white sm:max-w-sm sm:ring-1"
+    <s:partial:components.ui.popover.popover modal="true">
+        <s:partial:components.ui.popover.trigger variant="none" class="group h-8 gap-2.5">
+            <span class="text-lg leading-none">Menu</span>
+            <span class="relative size-4" aria-hidden="true">
+                <span
+                    class="bg-foreground absolute top-1 left-0 block h-0.5 w-4 transition-all duration-100 group-aria-expanded:top-1.75 group-aria-expanded:-rotate-45 motion-reduce:transition-none"
+                ></span>
+                <span
+                    class="bg-foreground absolute top-2.5 left-0 block h-0.5 w-4 transition-all duration-100 group-aria-expanded:top-1.75 group-aria-expanded:rotate-45 motion-reduce:transition-none"
+                ></span>
+            </span>
+        </s:partial:components.ui.popover.trigger>
+
+        {{# Fills the viewport under the header, so the header and its trigger stay visible. #}}
+        <ui-popover-content
+            hidden
+            anchor="#site-header"
+            side="bottom"
+            align="start"
+            side-offset="0"
+            collision-padding="0"
+            class="bg-background/90 transition-fade h-(--available-height) w-(--available-width) overflow-y-auto overscroll-contain outline-hidden backdrop-blur lg:hidden"
         >
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <s:partial:components.logo :logo="theme:logo" class="inline-flex h-8 w-40" />
-                    <s:partial:components.ui.button
-                        as="button"
-                        variant="ghost"
-                        size="icon"
-                        class="-my-2 -mr-2"
-                        aria_label="Close menu"
-                        x_click="mobileNavOpen = false"
+            <ui-popover-title class="sr-only">Menu</ui-popover-title>
+            <div class="container flex flex-col gap-12 py-6">
+                <nav aria-label="Main menu" class="flex flex-col gap-8">
+                    <s:nav
+                        handle="header"
+                        max_depth="2"
+                        select="title|url|is_current|is_external|badge"
                     >
-                        <s:svg src="heroicons/outline/x-mark" class="size-5" />
-                    </s:partial:components.ui.button>
-                </div>
-                <div class="mt-6 flow-root">
-                    <div class="divide-foreground/10 -my-6 divide-y">
-                        <div class="space-y-2 py-6">
-                            {{ items }}
-                                {{ if children && two_col_menu }}
+                        {{ if children }}
+                            <div class="flex flex-col gap-4">
+                                <div
+                                    id="mobile-nav-{{ title | slugify }}"
+                                    class="text-muted-foreground text-sm font-medium"
+                                >
+                                    {{ title }}
+                                </div>
+                                <ul
+                                    aria-labelledby="mobile-nav-{{ title | slugify }}"
+                                    class="flex flex-col gap-3"
+                                >
                                     {{ children scope="child" }}
-                                        <s:partial:partials.nav-header-item
-                                            :url="child:url"
-                                            :title="child:title"
-                                            :is_external="child:is_external"
-                                            :icon="child:icon"
-                                            :badge="child:badge"
-                                        />
+                                        <li>
+                                            <s:partial:partials.nav-header-mob-link
+                                                :url="child:url"
+                                                :title="child:title"
+                                                :badge="child:badge"
+                                                :is_current="child:is_current"
+                                                :is_external="child:is_external"
+                                            />
+                                        </li>
                                     {{ /children }}
-                                {{ /if }}
-                            {{ /items }}
-                        </div>
-                        <div class="space-y-2 py-6">
-                            {{ items }}
-                                {{ if children && !two_col_menu }}
-                                    {{ children scope="child" }}
-                                        <s:partial:partials.nav-link
-                                            :url="child:url"
-                                            :title="child:title"
-                                            :is_external="child:is_external"
-                                            class="hover:bg-accent text-foreground -mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold"
-                                        />
-                                    {{ /children }}
-                                {{ elseif !children }}
-                                    <s:partial:partials.nav-link
-                                        :url="url"
-                                        :title="title"
-                                        :is_external="is_external"
-                                        class="hover:bg-accent text-foreground -mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold"
-                                    />
-                                {{ /if }}
-                            {{ /items }}
-                        </div>
-                        <div class="flex flex-col-reverse gap-y-6 py-6">
-                            {{ theme:header_buttons }}
-                                <s:partial:components.ui.button
-                                    :variant="variant"
-                                    :link_type="link_type"
-                                    :url="url"
-                                    :entry="entry"
-                                    :email="email"
-                                    :phone="phone"
-                                    :asset="asset"
-                                    :code="code"
-                                    :target_blank="target_blank"
-                                    :label="label"
-                                />
-                            {{ /theme:header_buttons }}
-                        </div>
+                                </ul>
+                            </div>
+                        {{ else }}
+                            <s:partial:partials.nav-header-mob-link
+                                :url="url"
+                                :title="title"
+                                :badge="badge"
+                                :is_current="is_current"
+                                :is_external="is_external"
+                            />
+                        {{ /if }}
+                    </s:nav>
+                </nav>
+                {{ if theme:header_buttons }}
+                    <div class="flex flex-col-reverse gap-3">
+                        {{ theme:header_buttons }}
+                            <s:partial:components.ui.button
+                                :variant="variant"
+                                size="xl"
+                                :link_type="link_type"
+                                :url="url"
+                                :entry="entry"
+                                :email="email"
+                                :phone="phone"
+                                :asset="asset"
+                                :code="code"
+                                :target_blank="target_blank"
+                                :label="label"
+                            />
+                        {{ /theme:header_buttons }}
                     </div>
-                </div>
+                {{ /if }}
             </div>
-        </div>
-    </div>
-</s:nav>
+        </ui-popover-content>
+    </s:partial:components.ui.popover.popover>
+</div>

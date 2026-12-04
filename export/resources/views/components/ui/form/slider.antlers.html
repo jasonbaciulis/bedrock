@@ -1,0 +1,63 @@
+---
+id: ''
+name: ''
+min: ''
+max: ''
+step: ''
+large_step: ''
+default_value: ''
+orientation: ''
+readonly: false
+format: ''
+thumb_labels: ''
+class: ''
+thumb_class: 'border-primary ring-ring/50 block size-3 shrink-0 rounded-full border bg-white transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3 data-disabled:pointer-events-none motion-reduce:transition-none'
+x_model: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/slider.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-slider
+    {{ if view:format }}
+        x-init="$el.format = {{ view:format | macro('to_js') }}"
+    {{ /if }}
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    {{ view:min | attribute:min }}
+    {{ view:max | attribute:max }}
+    {{ view:step | attribute:step }}
+    {{ view:large_step | attribute:large-step }}
+    {{ view:default_value | attribute:default-value }}
+    {{ view:orientation | attribute:orientation }}
+    {{ view:readonly ?= 'read-only' }}
+    {{ view:x_model | attribute:x-model }}
+    {{ view:x_change | attribute:@valuecommit }}
+    class="{{ view:class }} grid gap-3 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full"
+>
+    {{ slot }}
+    <ui-slider-control
+        class="relative flex w-full touch-none items-center py-1.5 select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:px-1.5 data-[orientation=vertical]:py-0"
+    >
+        <ui-slider-track
+            class="bg-muted relative block grow rounded-full select-none data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+        >
+            <ui-slider-indicator
+                class="bg-primary block rounded-full select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+            ></ui-slider-indicator>
+            {{ if view:thumb_labels }}
+                {{ view:thumb_labels }}
+                    <ui-slider-thumb
+                        aria-label="{{ value }}"
+                        class="{{ view:thumb_class }}"
+                    ></ui-slider-thumb>
+                {{ /view:thumb_labels }}
+            {{ else }}
+                <ui-slider-thumb class="{{ view:thumb_class }}"></ui-slider-thumb>
+            {{ /if }}
+        </ui-slider-track>
+    </ui-slider-control>
+</ui-slider>

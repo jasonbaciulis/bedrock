@@ -8,27 +8,24 @@
         <nav
             x-show="show"
             x-data="{ show: true }"
-            class="fixed right-6 bottom-6 z-10 flex rounded-lg shadow-lg"
+            class="fixed right-6 bottom-6 z-10 rounded-lg shadow-lg"
         >
-            <s:partial:components.ui.button
-                :url="edit_url"
-                variant="outline"
-                class="rounded-r-none"
-            >
-                <s:svg src="heroicons/outline/pencil-square" />
-                Edit this entry
-            </s:partial:components.ui.button>
+            <s:partial:components.ui.button-group>
+                <s:partial:components.ui.button :url="edit_url" variant="outline">
+                    <s:svg src="heroicons/outline/pencil-square" />
+                    Edit this entry
+                </s:partial:components.ui.button>
 
-            <s:partial:components.ui.button
-                as="button"
-                variant="outline"
-                aria_label="Hide toolbar"
-                x_click="show = false"
-                size="icon"
-                class="-ml-px rounded-l-none"
-            >
-                <s:svg src="heroicons/outline/x-mark" />
-            </s:partial:components.ui.button>
+                <s:partial:components.ui.button
+                    as="button"
+                    variant="outline"
+                    aria_label="Hide toolbar"
+                    x_click="show = false"
+                    size="icon"
+                >
+                    <s:svg src="heroicons/outline/x-mark" />
+                </s:partial:components.ui.button>
+            </s:partial:components.ui.button-group>
         </nav>
     </s:user:can>
 </s:nocache>

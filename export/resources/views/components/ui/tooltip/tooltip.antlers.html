@@ -1,0 +1,20 @@
+---
+delay: 0
+close_on_press: true
+x_data: ''
+openchangecomplete: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/tooltip.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-tooltip
+    {{ view:delay | attribute:delay }}
+    {{ view:close_on_press | bool_string | attribute:close-on-press }}
+    {{ view:x_data | attribute:x-data }}
+    {{ view:openchangecomplete | attribute:@openchangecomplete }}
+>
+    {{ slot }}
+</ui-tooltip>

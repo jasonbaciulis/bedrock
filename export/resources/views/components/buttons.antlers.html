@@ -1,5 +1,6 @@
 ---
 class: ''
+size: ''
 container_class: ''
 ---
 
@@ -19,7 +20,8 @@ container_class: ''
                 :code="code"
                 :target_blank="target_blank"
                 :aria_label="aria_label"
-                :class="class"
+                :class="view:class"
+                :size="view:size"
             >
                 {{ label }}
             </s:partial:components.ui.button>

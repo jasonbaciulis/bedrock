@@ -1,0 +1,11 @@
+---
+value: ''
+class: ''
+---
+
+<ui-navigation-menu-item
+    {{ view:value | attribute:value }}
+    class="{{ ['relative block', view:class] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+</ui-navigation-menu-item>

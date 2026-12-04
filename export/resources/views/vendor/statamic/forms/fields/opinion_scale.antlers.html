@@ -1,0 +1,52 @@
+{{#
+    The flipped scale_values map each scale value to its position, so the slot gets the value as `value`
+    and the position as `option`. The visible scale labels are aria-hidden, because the sr-only text in
+    the first, middle and last option already announces them.
+#}}
+{{ last_position = scale_values | count | subtract:1 }}
+{{ middle_position = last_position | divide:2 | floor }}
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-3">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <div class="grid gap-2">
+            <s:include:components.ui.form.radio-group
+                :id="id"
+                :name="name"
+                :options="scale_values | flip"
+                :default_value="value"
+                x_model="form.{handle}"
+                x_change="form.validate('{handle}')"
+                class="flex flex-wrap gap-2"
+            >
+                <s:include:components.ui.form.radio-chip
+                    :id="id"
+                    :value="value"
+                    class="min-w-9 flex-1 tabular-nums"
+                >
+                    {{ value }}
+                    {{ if option == 0 && low_label }}
+                        <span class="sr-only">, {{ low_label }}</span>
+                    {{ elseif option == middle_position && middle_label }}
+                        <span class="sr-only">, {{ middle_label }}</span>
+                    {{ elseif option == last_position && high_label }}
+                        <span class="sr-only">, {{ high_label }}</span>
+                    {{ /if }}
+                </s:include:components.ui.form.radio-chip>
+            </s:include:components.ui.form.radio-group>
+            {{ if low_label || middle_label || high_label }}
+                <div
+                    aria-hidden="true"
+                    class="text-muted-foreground grid grid-cols-3 gap-2 text-sm"
+                >
+                    <span>{{ low_label }}</span>
+                    <span class="text-center">{{ middle_label }}</span>
+                    <span class="text-end">{{ high_label }}</span>
+                </div>
+            {{ /if }}
+        </div>
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>

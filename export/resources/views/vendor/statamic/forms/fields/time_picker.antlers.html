@@ -1,0 +1,19 @@
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:include:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.input
+            :id="id"
+            :name="name"
+            type="time"
+            :autocomplete="autocomplete"
+            :placeholder="placeholder"
+            :readonly="visibility === 'read_only'"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:include:components.ui.form.error :handle="handle" />
+    </div>
+</s:include:components.ui.form.field>

@@ -1,0 +1,22 @@
+---
+side: 'top'
+align: 'center'
+side_offset: 4
+class: ''
+---
+
+<ui-tooltip-content
+    hidden
+    side="{{ view:side }}"
+    align="{{ view:align }}"
+    side-offset="{{ view:side_offset }}"
+    class="{{ [
+        'bg-foreground text-background inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 overflow-visible rounded-md px-3 py-1.5 text-xs transition-tooltip',
+        view:class,
+    ] | classes | collapse_whitespace }}"
+>
+    {{ slot }}
+    <ui-tooltip-arrow
+        class="bg-foreground size-2.5 rotate-45 rounded-xs data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1"
+    ></ui-tooltip-arrow>
+</ui-tooltip-content>

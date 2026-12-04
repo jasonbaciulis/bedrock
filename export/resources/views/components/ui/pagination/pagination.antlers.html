@@ -5,7 +5,7 @@ class: ''
 {{# Docs: https://statamic.dev/tags/collection#pagination #}}
 {{ if paginate:total_pages > 1 }}
     <div {{ view:class | attribute:class }}>
-        <nav class="flex items-center justify-center gap-1 md:items-start">
+        <nav class="flex items-center justify-center gap-1 md:items-start" aria-label="Pagination">
             <s:partial:components.ui.button
                 :as="paginate:prev_page ? 'a' : 'button'"
                 :url="paginate:prev_page"
