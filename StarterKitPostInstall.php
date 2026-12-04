@@ -271,12 +271,14 @@ final class StarterKitPostInstall
             ],
             'post-update-cmd' => [
                 '@php artisan vendor:publish --tag=laravel-assets --ansi --force',
-                '@php artisan boost:update --ansi',
                 '@update:requirements',
+                '@php artisan boost:update --ansi',
             ],
             'update:requirements' => [
                 'composer bump',
                 'bunx npm-check-updates -u',
+                'bun install',
+                'bun run sync:skills',
             ],
             'lint' => [
                 'rector',
