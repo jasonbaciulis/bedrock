@@ -276,7 +276,7 @@ final class StarterKitPostInstall
             ],
             'update:requirements' => [
                 'composer bump',
-                'bunx npm-check-updates -u',
+                'bunx npm-check-updates -u --reject playwright',
                 'bun install',
                 'bun run sync:skills',
             ],

@@ -24,12 +24,21 @@ updates:
     target-branch: main
     open-pull-requests-limit: 10
     groups:
+      # Update the ui-sdk packages together. No update-types here, because beta updates do not match minor or patch.
+      ui-sdk:
+        patterns:
+          - "@ui-sdk/*"
       bun-dependencies:
         patterns:
           - "*"
         update-types:
           - minor
           - patch
+    ignore:
+      # Playwright 1.66 exits at startup when Pest runs it. Remove this and the other Playwright holds
+      # (search for "playwright") after pestphp/pest-plugin-browser#350 is released.
+      - dependency-name: playwright
+        versions: [">=1.66.0"]
 
   - package-ecosystem: github-actions
     directory: /
