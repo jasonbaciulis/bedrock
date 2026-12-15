@@ -24,6 +24,10 @@ updates:
     target-branch: main
     open-pull-requests-limit: 10
     groups:
+      # Update the ui-sdk packages together. No update-types here, because beta updates do not match minor or patch.
+      ui-sdk:
+        patterns:
+          - "@ui-sdk/*"
       bun-dependencies:
         patterns:
           - "*"
