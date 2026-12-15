@@ -34,6 +34,11 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Playwright 1.66 exits at startup when Pest runs it. Remove this and the other Playwright holds
+      # (search for "playwright") after pestphp/pest-plugin-browser#350 is released.
+      - dependency-name: playwright
+        versions: [">=1.66.0"]
 
   - package-ecosystem: github-actions
     directory: /
