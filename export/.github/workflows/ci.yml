@@ -39,8 +39,8 @@ jobs:
           dependency-versions: locked
           composer-options: --no-progress --no-interaction --prefer-dist
 
-      # roave/security-advisories only blocks vulnerable packages at install
-      # time, so this catches advisories published against the locked versions.
+      # Composer only blocks vulnerable versions when it resolves updates, so
+      # this catches advisories published against the locked versions.
       - name: Audit dependencies for security advisories
         run: composer audit
 

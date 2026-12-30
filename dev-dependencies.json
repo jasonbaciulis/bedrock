@@ -13,6 +13,5 @@
     "pestphp/pest-plugin-type-coverage": "^5.1.1",
     "phpstan/phpstan": "^2.3.7",
     "phpunit/phpunit": "^13.4.5",
-    "rector/rector": "^2.9.2",
-    "roave/security-advisories": "dev-latest"
+    "rector/rector": "^2.9.2"
 }
