@@ -7,6 +7,7 @@ Components render no styles of their own. `@ui-sdk/core/web.css` is an optional 
 - Everything in it sits in `@layer ui-sdk`, so any rule outside a layer wins. With Tailwind, don't import it from a script: Tailwind's base styles reset it. Import it in the global stylesheet after Tailwind, with `@import "@ui-sdk/core/web.css" layer(components);`. That nests it as `components.ui-sdk`, above the base styles and below the utilities, while ui-sdk's behavior CSS stays in the top-level `ui-sdk` layer.
 - Work one of two ways: theme it by setting its `--ui-*` tokens on `:root`, or restyle a part with your own CSS on top. Don't fight it with `!important`.
 - It sets `color-scheme: light dark` and writes colors with `light-dark()`, so it follows the system theme. A light-only design sets `color-scheme: light` on `:root`.
+- With browser targets older than `light-dark()` support, which Next's defaults are, Next.js and any build that runs CSS through Lightning CSS rewrite `light-dark()` into variables that only a stylesheet's `color-scheme` sets, resolved where the color is declared. So switch the theme with a rule on `<html>` outside any layer, like `[data-color-scheme="dark"] { color-scheme: dark; }` with `createColorScheme`, never a `style` attribute or a meta tag. A section with its own scheme keeps the page's `--ui-*` colors unless it sets them again.
 - Read `node_modules/@ui-sdk/core/dist/web.css`, or https://ui-sdk.dev/web.css on a page with no build step, when a part looks wrong. It's the only place its sizes and icons are written down.
 
 ### Tokens
@@ -62,5 +63,5 @@ Reset these when a design needs other sizes:
 
 - Text needs 4.5:1 against what's behind it, and 3:1 when it's large (WCAG 1.4.3). That includes placeholders, `::before` and `::after` text, and text over gradients or images.
 - Control edges, focus indicators and state fills need 3:1 (WCAG 1.4.11).
-- When you set tokens, check these pairs: `--ui-foreground` on `--ui-background`; `--ui-muted-foreground` on `--ui-background` and on `--ui-muted`; `--ui-primary-foreground` on `--ui-primary`; `--ui-input`, `--ui-ring` and `--ui-ring-border` on `--ui-background`.
+- When you set tokens, check these pairs: `--ui-foreground` on `--ui-background`; `--ui-muted-foreground` on `--ui-background` and on `--ui-muted`; `--ui-primary-foreground` on `--ui-primary`; `--ui-input`, `--ui-ring` and `--ui-ring-border` on `--ui-background`; `--ui-ring` on `--ui-muted`, where it outlines a highlighted item.
 - jsdom can't measure color. Check contrast in a real browser, as [testing.md](testing.md#contrast) says.
