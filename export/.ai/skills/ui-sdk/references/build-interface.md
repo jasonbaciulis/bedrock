@@ -45,6 +45,7 @@ Read `node_modules/@ui-sdk/<framework>/docs/llms.txt` for the list, or https://u
 | Browse a hierarchy                                   | Tree                                                                     |
 | Pick from a grid, like seats                         | Your own component on `createGridFocus`                                  |
 | Drag to reorder a list, or cards between columns     | Your own component on `createReorder` or `createTransfer`                |
+| Show dated events in order, like an activity feed    | Timeline                                                                 |
 | Show a trace or request timings on a time axis       | Waterfall                                                                |
 | Page through results                                 | Pagination                                                               |
 | Page through slides                                  | Carousel                                                                 |

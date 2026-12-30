@@ -41,7 +41,7 @@ Pick the WAI-ARIA pattern from the Authoring Practices (https://www.w3.org/WAI/A
 - **Changes:** `api` builds `change` with `createChange(context)` and returns the api. Every change a user sees goes through `change` with a reason. Internal state, like a selection that starts over, can use `store.set`.
 - **Reasons:** use the shared vocabulary (`ReasonVocabulary` in `@ui-sdk/core`) when one fits. When none does, like "select all" or "move to the other list", declare your own in the `on<Key>Change` type.
 - **Slots:** `attrs` for ARIA and `data-*` (pure, server safe), `press` for activation, `on` for other events, `bind` for anything that touches the DOM (return a cleanup).
-- **`press` hears only clicks on parts that aren't buttons.** For a `div` or `td` part, handle Space and Enter in `on.keydown`.
+- **A button presses on Enter and Space by itself.** A part with the `button` role, or a `press` on an element with `role="button"`, presses on Enter and Space whatever it renders as, so don't handle those keys in `on.keydown`. Other roles, like `option` or `gridcell`, handle the keys their pattern defines in `on.keydown`.
 - **Every element gets its `data-slot` from a slot.** The adapter never sets one directly. Wrappers, like a row of buttons, get a slot of their own.
 - **Agents:** end the definition with `agent: { actions: [...] }`, the api methods an agent may call. Keep it after `slots`. Give the root a name, with `aria-label` or a label part: the bridge names the component after it. [agent-ready.md](agent-ready.md) covers `closed`, `items`, `reveals`, `shown` and `secret`.
 
@@ -51,7 +51,7 @@ Pick the WAI-ARIA pattern from the Authoring Practices (https://www.w3.org/WAI/A
 
 ### A new behavior
 
-When the same interaction repeats across several components, like a "press and hold to repeat" or a "drag to select a range", write it once as a behavior shaped like ours instead of copying it into each primitive: a `create<Thing>(context, options)` function that returns what the api needs, and binds to elements through a slot's `bind` with a cleanup. Read two of ours on the Behaviors pages first and copy their shape: options in, an object of methods and slot pieces out, no framework code. Give it its own tests with `mount`.
+Use the behaviors core already ships before writing one: `bindHold` and `bindRepeat` for a press that waits or repeats while held, `createLasso` for dragging out a selection, and `createTransfer` for moving items between lists. When another interaction repeats across several components, write it once as a behavior shaped like ours instead of copying it into each primitive: a `create<Thing>(context, options)` function that returns what the api needs, and binds to elements through a slot's `bind` with a cleanup. Read two of ours on the Behaviors pages first and copy their shape: options in, an object of methods and slot pieces out, no framework code. Give it its own tests with `mount`.
 
 ### 4. Render it
 
